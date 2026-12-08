@@ -2,19 +2,61 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HealthyMind - Registro</title>
+    <!-- Framework Bootstrap 5 (estilos) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
-<body>
-    <h1>Registro de usuario</h1>
+<body class="bg-light">
+    <!-- Barra de navegación (igual a encabezado.jsp, pero en HTML) -->
+    <nav class="navbar navbar-expand-md bg-white border-bottom mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.jsp">HEALTHY<span class="text-primary">MIND</span></a>
+            <ul class="navbar-nav ms-auto flex-row gap-3">
+                <li class="nav-item"><a class="nav-link active" href="registro.html">Registrar usuario</a></li>
+                <li class="nav-item"><a class="nav-link" href="listar">Ver usuarios</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <form action="registrar" method="post">
-        <p>Nombre: <input type="text" name="nombre" required></p>
-        <p>Edad: <input type="number" name="edad" min="1" max="120" required></p>
-        <p>Correo: <input type="email" name="correo" required></p>
-        <p>Contraseña: <input type="password" name="contrasena" required></p>
-        <p>Nacionalidad: <input type="text" name="nacionalidad"></p>
-        <p>Teléfono: <input type="text" name="telefono"></p>
-        <p><button type="submit">Registrar</button></p>
-    </form>
+    <main class="container" style="max-width: 560px;">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="h4 fw-bold mb-3">Registro de usuario</h1>
+
+            <!-- Formulario: envía los datos por POST al servlet /registrar -->
+            <form action="registrar" method="post">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100" required>
+                </div>
+                <div class="row">
+                    <div class="col-4 mb-3">
+                        <label for="edad" class="form-label">Edad</label>
+                        <input type="number" class="form-control" id="edad" name="edad" min="1" max="120" required>
+                    </div>
+                    <div class="col-8 mb-3">
+                        <label for="correo" class="form-label">Correo</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="contrasena" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+                </div>
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label for="nacionalidad" class="form-label">Nacionalidad</label>
+                        <input type="text" class="form-control" id="nacionalidad" name="nacionalidad">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="text" class="form-control" id="telefono" name="telefono">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Registrar</button>
+            </form>
+        </div></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

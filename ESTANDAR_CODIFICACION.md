@@ -1,0 +1,57 @@
+# Estándar de codificación - HealthyMind
+
+Proyecto: HealthyMind (SENA, Análisis y Desarrollo de Software)
+Aprendiz: Luis David González Ortiz - Ficha 3186698
+
+Se adopta como estándar las **convenciones de código de Java** (Oracle / Google Java Style, versión simplificada) y buenas prácticas básicas de HTML, JSP y SQL.
+
+## 1. Nombres (Java)
+
+| Elemento | Regla | Ejemplo |
+|---|---|---|
+| Paquetes | minúsculas, sin guiones | `healthymind.dao` |
+| Clases | PascalCase, sustantivos | `UsuarioDAO`, `RegistrarUsuarioServlet` |
+| Métodos | camelCase, empiezan con verbo | `insertar()`, `listar()`, `obtenerConexion()` |
+| Variables | camelCase, nombres que explican su uso | `usuarioDAO`, `nombre` |
+| Constantes | MAYÚSCULAS con guion bajo | `TIPO_POR_DEFECTO` |
+| Servlets | terminan en `Servlet` | `ListarUsuariosServlet` |
+
+## 2. Estructura del proyecto (capas)
+
+- `healthymind.conexion`: conexión a la base de datos (JDBC).
+- `healthymind.modelo`: clases que representan los datos (Usuario).
+- `healthymind.dao`: acceso a la base de datos (consultas SQL).
+- `healthymind.servlet`: controladores que reciben las peticiones web.
+- `healthymind.seguridad` y `healthymind.util`: utilidades (hash de contraseñas, escape de HTML).
+- `src/main/webapp`: páginas HTML y JSP con Bootstrap.
+
+## 3. Formato
+
+- Sangría de 4 espacios; una instrucción por línea.
+- Llaves `{ }` siempre, aunque el bloque tenga una sola línea.
+- Los `import` van ordenados y sin usar los que no se necesitan.
+- Una clase por archivo, y el nombre del archivo es igual al de la clase.
+
+## 4. Comentarios
+
+- Cada clase y cada método público llevan comentario **Javadoc** (`/** ... */`) con su propósito.
+- Comentarios `//` dentro de los métodos para explicar los pasos importantes.
+- En HTML se usa `<!-- -->` y en JSP `<%-- --%>`.
+
+## 5. Seguridad y buenas prácticas
+
+- La contraseña de la base de datos no se escribe en el código: se lee de la variable de entorno `DB_CLAVE`.
+- Las contraseñas de los usuarios se guardan con hash (PBKDF2), nunca en texto plano.
+- Los datos que se muestran en las páginas pasan por `HtmlUtil.escapar()` para evitar inyección de código.
+- Consultas SQL con `PreparedStatement` (parámetros `?`), nunca concatenando texto.
+
+## 6. HTML, CSS y JSP
+
+- Etiquetas en minúsculas, atributos entre comillas y `lang="es"`.
+- Framework de interfaz: **Bootstrap 5.3.3**.
+- Cada campo de formulario tiene su `<label>` asociado con `for` e `id`.
+
+## 7. Versionamiento (Git)
+
+- Mensajes de commit en español, cortos y en tiempo presente: "Agregar formulario con Bootstrap".
+- Un commit por cambio lógico.
