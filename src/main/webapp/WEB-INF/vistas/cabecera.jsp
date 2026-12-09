@@ -7,6 +7,7 @@
 <%
     Usuario usuarioSesion = (Usuario) session.getAttribute("usuario");
     String ctx = request.getContextPath();
+    int noLeidas = new healthymind.dao.NotificacionDAO().contarNoLeidas(usuarioSesion.getIdUsuario());
     String iniciales = usuarioSesion.getNombre().trim().isEmpty() ? "?"
             : usuarioSesion.getNombre().trim().substring(0, 1).toUpperCase();
 %>
@@ -32,11 +33,13 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/inicio">Inicio</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/actividades">Actividades</a></li>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/progreso">Mi progreso</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/perfil">Mi perfil</a></li>
                 <% if (usuarioSesion.esAdministrador()) { %>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/listar">Usuarios</a></li>
                 <% } %>
             </ul>
+            <a class="btn btn-light btn-sm position-relative me-2" href="<%= ctx %>/notificaciones" title="Notificaciones">🔔<% if (noLeidas > 0) { %><span class="badge text-bg-danger ms-1"><%= noLeidas %></span><% } %></a>
             <span class="me-2 small text-secondary"><%= HtmlUtil.escapar(usuarioSesion.getNombre()) %>
                 <span class="badge text-bg-light border"><%= HtmlUtil.escapar(usuarioSesion.getTipoUsuario()) %></span></span>
             <a class="avatar me-3 text-decoration-none" href="<%= ctx %>/perfil" title="Mi perfil"><%= HtmlUtil.escapar(iniciales) %></a>
