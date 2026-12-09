@@ -24,4 +24,5 @@
         <div class="text-secondary">Logros</div><div class="h2 fw-bold mb-0"><%= logros %></div>
         <small class="text-secondary">desbloqueados</small></div></div></div>
 </div>
+<a class="btn btn-primary mt-4" href="<%= ctx %>/actividades">Ver actividades</a>
 <%@ include file="pie.jsp" %>

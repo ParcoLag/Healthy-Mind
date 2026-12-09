@@ -6,6 +6,7 @@
     String correo = (String) request.getAttribute("correo");
     boolean registrado = "1".equals(request.getParameter("registrado"));
     boolean salio = "1".equals(request.getParameter("salio"));
+    boolean eliminada = "1".equals(request.getParameter("eliminada"));
 %>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,6 +30,7 @@
 
         <% if (registrado) { %><div class="alert alert-success">Cuenta creada. Ya puedes iniciar sesión.</div><% } %>
         <% if (salio) { %><div class="alert alert-info">Cerraste tu sesión.</div><% } %>
+        <% if (eliminada) { %><div class="alert alert-info">Tu cuenta fue eliminada.</div><% } %>
         <% if (error != null) { %><div class="alert alert-danger"><%= HtmlUtil.escapar(error) %></div><% } %>
 
         <form action="<%= ctx %>/login" method="post">

@@ -31,13 +31,15 @@
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/actividades">Actividades</a></li>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/perfil">Mi perfil</a></li>
                 <% if (usuarioSesion.esAdministrador()) { %>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/listar">Usuarios</a></li>
                 <% } %>
             </ul>
             <span class="me-2 small text-secondary"><%= HtmlUtil.escapar(usuarioSesion.getNombre()) %>
                 <span class="badge text-bg-light border"><%= HtmlUtil.escapar(usuarioSesion.getTipoUsuario()) %></span></span>
-            <span class="avatar me-3"><%= HtmlUtil.escapar(iniciales) %></span>
+            <a class="avatar me-3 text-decoration-none" href="<%= ctx %>/perfil" title="Mi perfil"><%= HtmlUtil.escapar(iniciales) %></a>
             <a class="btn btn-outline-secondary btn-sm" href="<%= ctx %>/logout">Cerrar sesión</a>
         </div>
     </div>

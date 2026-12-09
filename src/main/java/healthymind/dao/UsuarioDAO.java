@@ -99,6 +99,40 @@ public class UsuarioDAO {
         }
     }
 
+    /** Cambia la contraseña de un usuario (se guarda con hash). */
+    public boolean actualizarContrasena(int idUsuario, String contrasenaNueva) {
+        String sql = "UPDATE usuario SET contrasena = ? WHERE id_usuario = ?";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, PasswordUtil.hash(contrasenaNueva));
+            ps.setInt(2, idUsuario);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al cambiar la contraseña: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /** Cuenta los usuarios de un tipo (sirve para no borrar al último administrador). */
+    public int contarPorTipo(String tipoUsuario) {
+        String sql = "SELECT COUNT(*) FROM usuario WHERE tipo_usuario = ?";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, tipoUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al contar usuarios: " + e.getMessage());
+            return 0;
+        }
+    }
+
     /** Elimina un usuario por su id. */
     public boolean eliminar(int idUsuario) {
         String sql = "DELETE FROM usuario WHERE id_usuario = ?";
