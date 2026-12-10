@@ -3,7 +3,7 @@
 <%@ include file="cabecera.jsp" %>
 <style>
     .zona { display: flex; flex-direction: column; align-items: center; padding: 2.5rem 0; }
-    .circulo { width: 160px; height: 160px; border-radius: 50%; background: #26a9e9; opacity: .85;
+    .circulo { width: 160px; height: 160px; border-radius: 50%; background: #1f6f5c; opacity: .85;
                transform: scale(1); }
     .instruccion { font-size: 1.5rem; font-weight: 700; margin-top: 3rem; }
 </style>

@@ -3,11 +3,11 @@
 <%@ include file="cabecera.jsp" %>
 <% int pares = (Integer) request.getAttribute("pares"); %>
 <style>
-    .carta { width: 100%; aspect-ratio: 1; font-size: 2rem; border: 2px solid #cfeaf8; border-radius: .9rem;
-             background: #eaf7fe; cursor: pointer; transition: transform .15s; }
+    .carta { width: 100%; aspect-ratio: 1; font-size: 2rem; border: 2px solid #cdebdd; border-radius: .9rem;
+             background: #eef8f2; cursor: pointer; transition: transform .15s; }
     .carta:hover { transform: scale(1.03); }
-    .carta.abierta { background: #fff; border-color: #26a9e9; }
-    .carta.acertada { background: #e3f6e8; border-color: #4caf72; cursor: default; }
+    .carta.abierta { background: #fff; border-color: #1f6f5c; }
+    .carta.acertada { background: #d6e8f8; border-color: #3c8dd9; cursor: default; }
 </style>
 
 <h1 class="h4 fw-bold">Memoria de parejas</h1>

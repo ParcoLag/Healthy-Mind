@@ -15,9 +15,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HealthyMind - Recuperar contraseña</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
     <link rel="stylesheet" href="<%= ctx %>/css/estilos.css">
 </head>
-<body>
+<body class="pagina-publica">
 <main class="container py-5" style="max-width: 440px;">
     <div class="text-center mb-3">
         <div class="logo-icono mb-2">♥</div>

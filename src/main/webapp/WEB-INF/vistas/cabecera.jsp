@@ -3,9 +3,17 @@
 <%
     Usuario usuarioSesion = (Usuario) session.getAttribute("usuario");
     String ctx = request.getContextPath();
+    String ruta = request.getRequestURI().substring(ctx.length());
     int noLeidas = new healthymind.dao.NotificacionDAO().contarNoLeidas(usuarioSesion.getIdUsuario());
     String iniciales = usuarioSesion.getNombre().trim().isEmpty() ? "?"
             : usuarioSesion.getNombre().trim().substring(0, 1).toUpperCase();
+    boolean enInicio = ruta.startsWith("/inicio");
+    boolean enActividades = ruta.startsWith("/actividades") || ruta.startsWith("/juegos");
+    boolean enProgreso = ruta.startsWith("/progreso");
+    boolean enForo = ruta.startsWith("/foro");
+    boolean enPacientes = ruta.startsWith("/profesional");
+    boolean enPerfil = ruta.startsWith("/perfil");
+    boolean enUsuarios = ruta.startsWith("/admin");
 %>
 <!DOCTYPE html>
 <html lang="es">
@@ -14,36 +22,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HealthyMind - <%= tituloPagina %></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
     <link rel="stylesheet" href="<%= ctx %>/css/estilos.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-md bg-white border-bottom">
-    <div class="container">
-        <a class="navbar-brand marca" href="<%= ctx %>/inicio">HEALTHY<span>MIND</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/inicio">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/actividades">Actividades</a></li>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/progreso">Mi progreso</a></li>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/foro">Foro</a></li>
-                <% if (usuarioSesion.esProfesional() || usuarioSesion.esAdministrador()) { %>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/profesional/pacientes">Pacientes</a></li>
-                <% } %>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/perfil">Mi perfil</a></li>
-                <% if (usuarioSesion.esAdministrador()) { %>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/admin/usuarios">Usuarios</a></li>
-                <% } %>
-            </ul>
-            <a class="btn btn-light btn-sm position-relative me-2" href="<%= ctx %>/notificaciones" title="Notificaciones">🔔<% if (noLeidas > 0) { %><span class="badge text-bg-danger ms-1"><%= noLeidas %></span><% } %></a>
-            <span class="me-2 small text-secondary"><%= HtmlUtil.escapar(usuarioSesion.getNombre()) %>
-                <span class="badge text-bg-light border"><%= HtmlUtil.escapar(usuarioSesion.getTipoUsuario()) %></span></span>
-            <a class="avatar me-3 text-decoration-none" href="<%= ctx %>/perfil" title="Mi perfil"><%= HtmlUtil.escapar(iniciales) %></a>
-            <a class="btn btn-outline-secondary btn-sm" href="<%= ctx %>/logout">Cerrar sesión</a>
-        </div>
-    </div>
-</nav>
-<main class="container py-4">
+<aside class="menu-lateral">
+    <a class="logo" href="<%= ctx %>/inicio"><i class="bi bi-heart-pulse-fill"></i>HEALTHY<br>MIND</a>
+    <nav>
+        <a class="item<%= enInicio ? " activo" : "" %>" href="<%= ctx %>/inicio"><i class="bi bi-house-heart"></i>Inicio</a>
+        <a class="item<%= enActividades ? " activo" : "" %>" href="<%= ctx %>/actividades"><i class="bi bi-controller"></i>Actividades</a>
+        <a class="item<%= enProgreso ? " activo" : "" %>" href="<%= ctx %>/progreso"><i class="bi bi-graph-up-arrow"></i>Progreso</a>
+        <a class="item<%= enForo ? " activo" : "" %>" href="<%= ctx %>/foro"><i class="bi bi-chat-heart"></i>Foro</a>
+        <% if (usuarioSesion.esProfesional() || usuarioSesion.esAdministrador()) { %>
+        <a class="item<%= enPacientes ? " activo" : "" %>" href="<%= ctx %>/profesional/pacientes"><i class="bi bi-people"></i>Pacientes</a>
+        <% } %>
+        <% if (usuarioSesion.esAdministrador()) { %>
+        <a class="item<%= enUsuarios ? " activo" : "" %>" href="<%= ctx %>/admin/usuarios"><i class="bi bi-shield-lock"></i>Usuarios</a>
+        <% } %>
+        <a class="item<%= enPerfil ? " activo" : "" %>" href="<%= ctx %>/perfil"><i class="bi bi-person-circle"></i>Perfil</a>
+    </nav>
+</aside>
+<div class="contenido">
+    <header class="barra-superior">
+        <h2 class="titulo"><%= tituloPagina %></h2>
+        <a class="boton-icono" href="<%= ctx %>/notificaciones" title="Notificaciones" aria-label="Notificaciones">
+            <i class="bi bi-bell"></i><% if (noLeidas > 0) { %><span class="contador"><%= noLeidas %></span><% } %>
+        </a>
+        <a class="usuario-chip" href="<%= ctx %>/perfil" title="Mi perfil">
+            <span class="avatar"><%= HtmlUtil.escapar(iniciales) %></span>
+            <span class="nombre"><%= HtmlUtil.escapar(usuarioSesion.getNombre()) %>
+                <small><%= HtmlUtil.escapar(usuarioSesion.getTipoUsuario()) %></small></span>
+        </a>
+        <a class="boton-icono" href="<%= ctx %>/logout" title="Cerrar sesión" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></a>
+    </header>
+<main class="area-principal">
