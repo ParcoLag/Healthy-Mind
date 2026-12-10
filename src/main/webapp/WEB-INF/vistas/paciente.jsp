@@ -20,7 +20,7 @@
     boolean guardado = "1".equals(request.getParameter("ok"));
     SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
-<a class="small" href="<%= ctx %>/profesional/pacientes">&larr; Volver a pacientes</a>
+<a class="volver" href="<%= ctx %>/profesional/pacientes"><i class="bi bi-arrow-left"></i>Volver a pacientes</a>
 <h1 class="h4 fw-bold mt-2 mb-0"><%= HtmlUtil.escapar(paciente.getNombre()) %></h1>
 <p class="text-secondary"><%= HtmlUtil.escapar(paciente.getCorreo()) %> · <%= paciente.getEdad() %> años ·
     <%= HtmlUtil.escapar(paciente.getCategoriaEdad() == null ? "" : paciente.getCategoriaEdad().replace("_", " ")) %></p>

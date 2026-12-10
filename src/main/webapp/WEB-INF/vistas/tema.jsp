@@ -15,7 +15,7 @@
     boolean esAutorTema = tema.getIdUsuario() == usuarioSesion.getIdUsuario();
     SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
-<a class="small" href="<%= ctx %>/foro">&larr; Volver al foro</a>
+<a class="volver" href="<%= ctx %>/foro"><i class="bi bi-arrow-left"></i>Volver al foro</a>
 
 <div class="card tarjeta mt-2 mb-4"><div class="card-body p-4">
     <div class="d-flex justify-content-between align-items-start">
