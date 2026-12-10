@@ -14,10 +14,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-/**
- * Inicio de sesión (caso de uso "logging in the app", HU-02).
- * GET muestra el formulario; POST verifica las credenciales.
- */
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
@@ -66,8 +62,7 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        // Credenciales correctas: se crea una sesión nueva (evita fijación de sesión)
-        usuario.setContrasena(null);           // el hash no se guarda en la sesión
+        usuario.setContrasena(null);
         HttpSession sesion = request.getSession(true);
         request.changeSessionId();
         sesion.setAttribute(SesionUtil.ATRIBUTO, usuario);

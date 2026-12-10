@@ -34,9 +34,9 @@ Se adopta como estándar las **convenciones de código de Java** (Oracle / Googl
 
 ## 4. Comentarios
 
-- Cada clase y cada método público llevan comentario **Javadoc** (`/** ... */`) con su propósito.
-- Comentarios `//` dentro de los métodos para explicar los pasos importantes.
-- En HTML se usa `<!-- -->` y en JSP `<%-- --%>`.
+- El código fuente se entrega sin comentarios dentro de los archivos: los nombres de clases, métodos y variables deben explicar lo que hacen.
+- La documentación vive fuera del código: `README.md`, `docs/MANUAL_TECNICO.md`, `docs/MANUAL_USUARIO.md` y `docs/PLAN_DE_PRUEBAS.md`.
+- Los scripts SQL conservan su encabezado de descripción.
 
 ## 5. Seguridad y buenas prácticas
 

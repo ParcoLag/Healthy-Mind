@@ -2,7 +2,6 @@ package healthymind.modelo;
 
 import java.sql.Timestamp;
 
-/** Mensaje para el usuario (tabla notificacion). */
 public class Notificacion {
 
     private int idNotificacion;

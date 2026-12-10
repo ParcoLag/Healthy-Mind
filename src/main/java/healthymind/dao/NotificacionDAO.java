@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Notificaciones de cada usuario (tabla notificacion). */
 public class NotificacionDAO {
 
     public boolean crear(int idUsuario, String mensaje) {

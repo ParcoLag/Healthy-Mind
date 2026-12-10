@@ -1,4 +1,3 @@
-/* HealthyMind - Memoria de parejas */
 (function () {
   var tablero = document.getElementById('tablero');
   var ctx = tablero.dataset.ctx;

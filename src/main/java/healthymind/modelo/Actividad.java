@@ -1,17 +1,13 @@
 package healthymind.modelo;
 
-/**
- * Actividad de bienestar que el usuario puede realizar.
- * estadoUsuario es null si el usuario aún no la ha comenzado.
- */
 public class Actividad {
 
     private int idActividad;
     private String titulo;
     private String descripcion;
-    private double tiempo;            // minutos
+    private double tiempo;
     private String categoria;
-    private String estadoUsuario;     // null, EN_PROGRESO o COMPLETADA
+    private String estadoUsuario;
 
     public int getIdActividad() { return idActividad; }
     public void setIdActividad(int idActividad) { this.idActividad = idActividad; }

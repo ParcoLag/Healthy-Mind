@@ -1,13 +1,12 @@
 package healthymind.modelo;
 
-/** Resumen de un juego para el usuario: última sesión frente a la anterior. */
 public class Comparativa {
 
     private String juego;
-    private int total;            // sesiones jugadas
-    private int mejor;            // mejor puntaje
-    private int ultimo;           // puntaje de la última sesión
-    private Integer anterior;     // puntaje de la sesión anterior (null si solo hay una)
+    private int total;
+    private int mejor;
+    private int ultimo;
+    private Integer anterior;
 
     public String getJuego() { return juego; }
     public void setJuego(String juego) { this.juego = juego; }

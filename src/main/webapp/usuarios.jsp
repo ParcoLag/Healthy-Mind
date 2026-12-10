@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HealthyMind - Usuarios</title>
-    <%-- Framework Bootstrap 5 (estilos) --%>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
@@ -15,7 +15,6 @@
     <main class="container">
         <h1 class="h3 fw-bold mb-3">Lista de usuarios</h1>
 
-        <%-- Lista enviada por el servlet ListarUsuariosServlet (método GET) --%>
         <%
             List<Usuario> usuarios = (List<Usuario>) request.getAttribute("usuarios");
         %>

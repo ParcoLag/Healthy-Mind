@@ -13,11 +13,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/**
- * El usuario elimina su propia cuenta (HU-04).
- * Pide la contraseña como confirmación. Sus datos asociados (actividades, logros,
- * notificaciones...) se borran por las claves foráneas con ON DELETE CASCADE.
- */
 @WebServlet("/perfil/eliminar")
 public class EliminarCuentaServlet extends HttpServlet {
 

@@ -1,4 +1,3 @@
-/* HealthyMind - estilos propios sobre Bootstrap 5 */
 :root { --bs-primary: #26a9e9; --bs-primary-rgb: 38, 169, 233; --bs-link-color: #1b8fc7; }
 .btn-primary { --bs-btn-bg: #26a9e9; --bs-btn-border-color: #26a9e9; --bs-btn-hover-bg: #1b8fc7;
   --bs-btn-hover-border-color: #1b8fc7; --bs-btn-active-bg: #1b8fc7; --bs-btn-active-border-color: #1b8fc7; }

@@ -16,11 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Edición de los datos personales (HU-03).
- * Para guardar cambios el usuario debe volver a escribir su contraseña actual.
- * Opcionalmente puede definir una contraseña nueva.
- */
 @WebServlet("/perfil")
 public class PerfilServlet extends HttpServlet {
 
@@ -43,7 +38,6 @@ public class PerfilServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         Usuario actual = SesionUtil.usuarioActual(request);
 
-        // 1. Lectura de datos
         Map<String, String> datos = new HashMap<>();
         for (String campo : List.of("nombre", "edad", "correo", "nacionalidad", "telefono", "categoria")) {
             datos.put(campo, valor(request.getParameter(campo)));
@@ -53,10 +47,8 @@ public class PerfilServlet extends HttpServlet {
         String claveNueva = valor(request.getParameter("claveNueva"));
         String confirmar = valor(request.getParameter("confirmar"));
 
-        // 2. Validaciones de los campos
         String error = validar(datos, claveNueva, confirmar);
 
-        // 3. Verificación de la contraseña actual (se pide siempre)
         if (error == null) {
             Usuario guardado = usuarioDAO.buscarPorCorreo(actual.getCorreo());
             if (claveActual.isEmpty() || guardado == null
@@ -65,7 +57,6 @@ public class PerfilServlet extends HttpServlet {
             }
         }
 
-        // 4. El correo nuevo no puede pertenecer a otra cuenta
         if (error == null && !datos.get("correo").equals(actual.getCorreo())) {
             Usuario otro = usuarioDAO.buscarPorCorreo(datos.get("correo"));
             if (otro != null && otro.getIdUsuario() != actual.getIdUsuario()) {
@@ -80,7 +71,6 @@ public class PerfilServlet extends HttpServlet {
             return;
         }
 
-        // 5. Guardado (el rol no se puede cambiar desde aquí)
         int edad = Integer.parseInt(datos.get("edad"));
         Usuario nuevo = new Usuario();
         nuevo.setIdUsuario(actual.getIdUsuario());
@@ -105,7 +95,6 @@ public class PerfilServlet extends HttpServlet {
             return;
         }
 
-        // 6. Se actualiza la sesión con los datos nuevos
         request.getSession().setAttribute(SesionUtil.ATRIBUTO, nuevo);
         response.sendRedirect(request.getContextPath() + "/perfil?guardado=1");
     }

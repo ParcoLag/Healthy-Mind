@@ -12,7 +12,7 @@
 
 <h1 class="h4 fw-bold">Memoria de parejas</h1>
 <p class="text-secondary">Voltea las cartas y encuentra todas las parejas con el menor número de intentos.
-    Tu nivel: <strong><%= pares %> parejas</strong>.</p>
+    Hay <strong><%= pares %> parejas</strong> por encontrar.</p>
 
 <div class="d-flex gap-4 mb-3">
     <div>Intentos: <strong id="intentos">0</strong></div>

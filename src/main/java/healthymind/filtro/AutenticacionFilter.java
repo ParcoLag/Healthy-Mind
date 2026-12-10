@@ -56,6 +56,7 @@ public class AutenticacionFilter implements Filter {
     private boolean esPublica(String ruta, boolean esPost) {
         return ruta.equals("/") || ruta.equals("/index.jsp")
                 || ruta.equals("/login") || ruta.equals("/registro")
+                || ruta.equals("/recuperar") || ruta.equals("/restablecer")
                 || ruta.equals("/prueba-api.html")
                 || ruta.startsWith("/css/") || ruta.startsWith("/js/")
                 || (ruta.startsWith("/api/") && esPost);

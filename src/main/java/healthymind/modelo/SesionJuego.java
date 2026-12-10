@@ -2,7 +2,6 @@ package healthymind.modelo;
 
 import java.sql.Timestamp;
 
-/** Una sesión de juego guardada (una fila de sesion_juego). */
 public class SesionJuego {
 
     private int idSesion;

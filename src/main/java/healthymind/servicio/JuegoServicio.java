@@ -11,10 +11,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Reglas de los juegos: calcula el puntaje en el servidor (el navegador solo envía
- * lo que pasó), guarda la sesión, actualiza la racha y desbloquea logros.
- */
 public class JuegoServicio {
 
     public static final String MEMORIA = "Memoria de parejas";
@@ -24,18 +20,8 @@ public class JuegoServicio {
     private final LogroDAO logroDAO = new LogroDAO();
     private final NotificacionDAO notificacionDAO = new NotificacionDAO();
 
-    /** Pares de cartas según la categoría de edad (más pares = más difícil). */
-    public static int paresPorCategoria(String categoria) {
-        if ("JOVEN".equals(categoria)) {
-            return 8;
-        }
-        if ("ADULTO_MAYOR".equals(categoria)) {
-            return 4;
-        }
-        return 6;
-    }
+    public static final int PARES = 6;
 
-    /** Días seguidos jugando, contando desde hoy (o desde ayer si hoy aún no jugó). */
     public static int calcularRacha(List<LocalDate> diasDesc) {
         if (diasDesc.isEmpty()) {
             return 0;
@@ -61,21 +47,13 @@ public class JuegoServicio {
         return racha;
     }
 
-    /**
-     * Registra una sesión terminada.
-     * @param juego     "MEMORIA" o "RESPIRACION"
-     * @param intentos  intentos (volteos de pareja) en memoria
-     * @param ciclos    ciclos completados en respiración
-     * @param duracion  segundos que duró la sesión
-     * @throws IllegalArgumentException si los datos no son válidos
-     */
     public Map<String, Object> registrar(Usuario usuario, String juego, int intentos, int ciclos, int duracion) {
         String titulo;
         int puntaje;
         String detalle;
 
         if ("MEMORIA".equals(juego)) {
-            int pares = paresPorCategoria(usuario.getCategoriaEdad());
+            int pares = PARES;
             if (intentos < pares || intentos > 300 || duracion < pares || duracion > 3600) {
                 throw new IllegalArgumentException("Los datos de la partida no son válidos.");
             }
@@ -101,10 +79,9 @@ public class JuegoServicio {
             throw new IllegalStateException("La actividad '" + titulo + "' no existe. Ejecuta fase3.sql.");
         }
 
-        // Estado ANTES de guardar, para poder comparar
         int sesionesPrevias = juegoDAO.contarSesionesJuego(idUsuario, idActividad);
         int mejorAnterior = juegoDAO.mejorPuntaje(idUsuario, idActividad);
-        int ultimoAnterior = juegoDAO.ultimoPuntaje(idUsuario, idActividad);   // -1 si no había
+        int ultimoAnterior = juegoDAO.ultimoPuntaje(idUsuario, idActividad);
 
         if (!juegoDAO.guardarSesion(idUsuario, idActividad, puntaje, duracion, detalle)) {
             throw new IllegalStateException("No se pudo guardar la sesión.");
@@ -114,7 +91,6 @@ public class JuegoServicio {
         int racha = calcularRacha(juegoDAO.diasConActividad(idUsuario));
         boolean esRecord = sesionesPrevias > 0 && puntaje > mejorAnterior;
 
-        // Logros
         List<String> nuevos = new ArrayList<>();
         desbloquear(idUsuario, "Primer paso", true, nuevos);
         desbloquear(idUsuario, "Constancia", racha >= 3, nuevos);
@@ -127,7 +103,6 @@ public class JuegoServicio {
             notificacionDAO.crear(idUsuario, "¡Nuevo récord en " + titulo + ": " + puntaje + " puntos!");
         }
 
-        // Respuesta para el navegador
         Map<String, Object> r = new LinkedHashMap<>();
         r.put("puntaje", puntaje);
         r.put("detalle", detalle);
@@ -141,7 +116,6 @@ public class JuegoServicio {
         return r;
     }
 
-    // Si se cumple la condición y el logro es nuevo, se avisa con una notificación
     private void desbloquear(int idUsuario, String logro, boolean condicion, List<String> nuevos) {
         if (condicion && logroDAO.desbloquear(idUsuario, logro)) {
             nuevos.add(logro);

@@ -2,7 +2,6 @@ package healthymind.modelo;
 
 import java.sql.Timestamp;
 
-/** Un logro y si el usuario ya lo desbloqueó (fechaDesbloqueo != null). */
 public class Logro {
 
     private int idLogro;

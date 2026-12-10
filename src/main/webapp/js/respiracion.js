@@ -1,4 +1,3 @@
-/* HealthyMind - Respiración guiada: inhala 4 s, mantén 4 s, exhala 6 s */
 (function () {
   var cont = document.getElementById('respiracion');
   var ctx = cont.dataset.ctx;

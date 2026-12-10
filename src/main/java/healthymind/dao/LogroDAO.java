@@ -10,13 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Logros disponibles y los que cada usuario ha desbloqueado. */
 public class LogroDAO {
 
-    /**
-     * Desbloquea un logro por su nombre.
-     * @return true solo si era nuevo (si el usuario ya lo tenía devuelve false)
-     */
     public boolean desbloquear(int idUsuario, String nombreLogro) {
         String sql = "INSERT IGNORE INTO usuario_logro (id_usuario, id_logro) "
                 + "SELECT ?, id_logro FROM logro WHERE nombre = ?";
@@ -31,7 +26,6 @@ public class LogroDAO {
         }
     }
 
-    /** Todos los logros, indicando cuáles tiene el usuario. */
     public List<Logro> listarConEstado(int idUsuario) {
         List<Logro> lista = new ArrayList<>();
         String sql = "SELECT l.id_logro, l.nombre, l.descripcion, ul.fecha_desbloqueo "

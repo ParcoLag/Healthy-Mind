@@ -8,9 +8,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-/**
- * Cierra la sesión del usuario y lo envía de nuevo al login.
- */
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
 

@@ -15,10 +15,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Map;
 
-/**
- * Recibe el resultado de una partida (lo envía el JavaScript del juego),
- * lo guarda y responde en JSON con el puntaje, la comparación, la racha y los logros.
- */
 @WebServlet("/juegos/guardar")
 public class GuardarSesionServlet extends HttpServlet {
 
@@ -50,7 +46,6 @@ public class GuardarSesionServlet extends HttpServlet {
         }
     }
 
-    // Convierte texto a número; si falta o no es número devuelve 0
     private int entero(String texto) {
         try {
             return Integer.parseInt(texto == null ? "0" : texto.trim());

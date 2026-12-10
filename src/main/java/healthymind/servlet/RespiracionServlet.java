@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/** Juego "Respiración guiada". */
 @WebServlet("/juegos/respiracion")
 public class RespiracionServlet extends HttpServlet {
 

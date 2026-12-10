@@ -1,5 +1,3 @@
-
-
 package healthymind.servlet;
 
 import com.google.gson.JsonArray;
@@ -26,7 +24,6 @@ public class UsuariosApiServlet extends HttpServlet {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // GET: consultar todos los usuarios
     @Override
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
@@ -49,7 +46,6 @@ public class UsuariosApiServlet extends HttpServlet {
             objeto.addProperty("telefono", usuario.getTelefono());
             objeto.addProperty("tipoUsuario", usuario.getTipoUsuario());
 
-            // No devolver contraseñas ni hashes.
             resultado.add(objeto);
         }
 
@@ -57,7 +53,6 @@ public class UsuariosApiServlet extends HttpServlet {
         response.getWriter().write(resultado.toString());
     }
 
-    // POST: registrar un usuario mediante JSON
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -126,7 +121,6 @@ public class UsuariosApiServlet extends HttpServlet {
         try {
             edad = datos.get("edad").getAsInt();
 
-            // Evitar valores decimales o notación no entera.
             if (!datos.get("edad").getAsString()
                     .matches("-?\\d+")) {
                 responder(response, 400,
@@ -198,7 +192,6 @@ public class UsuariosApiServlet extends HttpServlet {
         }
     }
 
-    // Obtener un campo JSON únicamente si es texto.
     private String obtenerTexto(JsonObject datos, String campo) {
         if (!datos.has(campo)
                 || datos.get(campo).isJsonNull()
@@ -210,7 +203,6 @@ public class UsuariosApiServlet extends HttpServlet {
         return datos.get(campo).getAsString();
     }
 
-    // Enviar errores con formato JSON.
     private void responder(HttpServletResponse response,
                            int estado, String mensaje)
             throws IOException {

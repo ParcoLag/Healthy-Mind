@@ -10,12 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Consultas de actividades y del avance de cada usuario (tablas actividad y usuario_actividad).
- */
 public class ActividadDAO {
 
-    /** Actividades activas, con el estado que tiene el usuario en cada una. */
     public List<Actividad> listarParaUsuario(int idUsuario) {
         List<Actividad> lista = new ArrayList<>();
         String sql = "SELECT a.id_actividad, a.titulo, a.descripcion, a.tiempo, c.nombre AS categoria, "
@@ -47,7 +43,6 @@ public class ActividadDAO {
         return lista;
     }
 
-    /** El usuario comienza una actividad (si ya la tenía registrada no hace nada). */
     public boolean comenzar(int idUsuario, int idActividad) {
         String sql = "INSERT INTO usuario_actividad (id_usuario, id_actividad) "
                 + "SELECT ?, ? FROM DUAL "
@@ -70,7 +65,6 @@ public class ActividadDAO {
         }
     }
 
-    /** Marca como completada una actividad que el usuario tenía en progreso. */
     public boolean completar(int idUsuario, int idActividad) {
         String sql = "UPDATE usuario_actividad SET estado = 'COMPLETADA', resultado = 'Completada' "
                 + "WHERE id_usuario = ? AND id_actividad = ? AND estado = 'EN_PROGRESO'";

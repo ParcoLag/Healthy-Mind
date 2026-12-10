@@ -6,7 +6,7 @@
     List<Actividad> actividades = (List<Actividad>) request.getAttribute("actividades");
 %>
 <%!
-    // Actividades que tienen juego propio dentro de la aplicación
+
     private String urlJuego(String titulo) {
         if ("Memoria de parejas".equals(titulo)) { return "/juegos/memoria"; }
         if ("Respiracion guiada".equals(titulo)) { return "/juegos/respiracion"; }

@@ -1,11 +1,7 @@
 package healthymind.modelo;
 
-/**
- * Representa a un usuario de HealthyMind (tabla usuario).
- */
 public class Usuario {
 
-    /** Tipos de usuario (roles) permitidos por la base de datos. */
     public static final String TIPO_PACIENTE = "PACIENTE";
     public static final String TIPO_ADMINISTRADOR = "ADMINISTRADOR";
     public static final String TIPO_PROFESIONAL = "PROFESIONAL";
@@ -20,11 +16,9 @@ public class Usuario {
     private String tipoUsuario;
     private String categoriaEdad;
 
-    /** Constructor vacío: se usa al leer datos de la base de datos. */
     public Usuario() {
     }
 
-    /** Constructor con los datos que se piden al registrarse. */
     public Usuario(String nombre, int edad, String correo, String contrasena,
                    String nacionalidad, String telefono, String tipoUsuario) {
         this.nombre = nombre;
@@ -36,12 +30,6 @@ public class Usuario {
         this.tipoUsuario = tipoUsuario;
     }
 
-    /**
-     * Calcula la categoría de edad a partir de la edad.
-     *
-     * @param edad edad en años
-     * @return JOVEN (hasta 25), ADULTO (26 a 59) o ADULTO_MAYOR (60 o más)
-     */
     public static String categoriaPorEdad(int edad) {
         if (edad < 26) {
             return "JOVEN";

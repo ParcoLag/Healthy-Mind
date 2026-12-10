@@ -12,10 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/**
- * Catálogo de actividades leído desde la base de datos.
- * GET muestra la lista; POST permite comenzar o completar una actividad.
- */
 @WebServlet("/actividades")
 public class ActividadesServlet extends HttpServlet {
 

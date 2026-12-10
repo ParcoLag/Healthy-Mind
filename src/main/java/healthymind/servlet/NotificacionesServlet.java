@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/** Lista las notificaciones del usuario; con POST las marca como leídas. */
 @WebServlet("/notificaciones")
 public class NotificacionesServlet extends HttpServlet {
 

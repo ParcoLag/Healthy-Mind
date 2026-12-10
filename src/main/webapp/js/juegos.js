@@ -1,6 +1,5 @@
-/* HealthyMind - utilidades comunes de los juegos */
 window.HM = {
-  /** Envía el resultado al servidor y devuelve la respuesta JSON. */
+
   guardar: function (ctx, datos) {
     return fetch(ctx + '/juegos/guardar', {
       method: 'POST',
@@ -14,7 +13,6 @@ window.HM = {
     });
   },
 
-  /** Muestra el resultado dentro de un contenedor (usa textContent: sin HTML inyectado). */
   mostrarResultado: function (cont, r) {
     cont.innerHTML = '';
     function linea(texto, clase) {

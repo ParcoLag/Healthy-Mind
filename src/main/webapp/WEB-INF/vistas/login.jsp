@@ -7,6 +7,7 @@
     boolean registrado = "1".equals(request.getParameter("registrado"));
     boolean salio = "1".equals(request.getParameter("salio"));
     boolean eliminada = "1".equals(request.getParameter("eliminada"));
+    boolean restablecida = "1".equals(request.getParameter("restablecida"));
 %>
 <!DOCTYPE html>
 <html lang="es">
@@ -31,6 +32,7 @@
         <% if (registrado) { %><div class="alert alert-success">Cuenta creada. Ya puedes iniciar sesión.</div><% } %>
         <% if (salio) { %><div class="alert alert-info">Cerraste tu sesión.</div><% } %>
         <% if (eliminada) { %><div class="alert alert-info">Tu cuenta fue eliminada.</div><% } %>
+        <% if (restablecida) { %><div class="alert alert-success">Tu contraseña se actualizó. Ya puedes iniciar sesión.</div><% } %>
         <% if (error != null) { %><div class="alert alert-danger"><%= HtmlUtil.escapar(error) %></div><% } %>
 
         <form action="<%= ctx %>/login" method="post">
@@ -45,6 +47,7 @@
             </div>
             <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
         </form>
+        <p class="text-center small mt-3 mb-0"><a href="<%= ctx %>/recuperar">¿Olvidaste tu contraseña?</a></p>
         <p class="text-center small mt-3 mb-0"><a href="<%= ctx %>/registro">¿No tienes una cuenta? Regístrate</a></p>
     </div></div>
 </main>

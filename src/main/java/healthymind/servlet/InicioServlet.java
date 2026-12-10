@@ -14,9 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/**
- * Pantalla de inicio del usuario con su resumen de progreso.
- */
 @WebServlet("/inicio")
 public class InicioServlet extends HttpServlet {
 
@@ -27,7 +24,7 @@ public class InicioServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Usuario usuario = SesionUtil.usuarioActual(request);   // el filtro garantiza que existe
+        Usuario usuario = SesionUtil.usuarioActual(request);
         request.setAttribute("completadas", estadisticaDAO.contarActividadesCompletadas(usuario.getIdUsuario()));
         request.setAttribute("logros", estadisticaDAO.contarLogros(usuario.getIdUsuario()));
         request.setAttribute("racha", JuegoServicio.calcularRacha(juegoDAO.diasConActividad(usuario.getIdUsuario())));

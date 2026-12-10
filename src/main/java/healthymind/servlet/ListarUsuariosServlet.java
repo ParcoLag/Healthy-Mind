@@ -17,7 +17,6 @@ public class ListarUsuariosServlet extends HttpServlet {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // GET: consulta los usuarios y los envía a la página JSP
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

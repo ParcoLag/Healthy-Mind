@@ -14,10 +14,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Registro de usuarios (caso de uso "register in the app", HU-01 y HU-08).
- * GET muestra el formulario; POST valida los datos y crea la cuenta.
- */
 @WebServlet("/registro")
 public class RegistroServlet extends HttpServlet {
 
@@ -39,7 +35,6 @@ public class RegistroServlet extends HttpServlet {
 
         request.setCharacterEncoding("UTF-8");
 
-        // 1. Lectura de los datos del formulario
         Map<String, String> datos = new HashMap<>();
         for (String campo : List.of("nombre", "edad", "correo", "nacionalidad", "telefono", "categoria")) {
             datos.put(campo, valor(request.getParameter(campo)));
@@ -48,7 +43,6 @@ public class RegistroServlet extends HttpServlet {
         String contrasena = valor(request.getParameter("contrasena"));
         String confirmar = valor(request.getParameter("confirmar"));
 
-        // 2. Validaciones
         String error = validar(datos, contrasena, confirmar);
         if (error == null && usuarioDAO.buscarPorCorreo(datos.get("correo")) != null) {
             error = "Ya existe una cuenta con ese correo.";
@@ -61,7 +55,6 @@ public class RegistroServlet extends HttpServlet {
             return;
         }
 
-        // 3. Guardado: todo usuario nuevo se crea con el rol PACIENTE
         int edad = Integer.parseInt(datos.get("edad"));
         Usuario usuario = new Usuario(datos.get("nombre"), edad, datos.get("correo"), contrasena,
                 datos.get("nacionalidad"), datos.get("telefono"), Usuario.TIPO_PACIENTE);
@@ -77,7 +70,6 @@ public class RegistroServlet extends HttpServlet {
         }
     }
 
-    // Devuelve el mensaje del primer error encontrado, o null si todo es válido
     private String validar(Map<String, String> d, String contrasena, String confirmar) {
         if (d.get("nombre").isEmpty() || d.get("nombre").length() > 100) {
             return "El nombre es obligatorio (máximo 100 caracteres).";

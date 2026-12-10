@@ -7,7 +7,6 @@
     String errorEliminar = (String) request.getAttribute("errorEliminar");
     boolean guardado = "1".equals(request.getParameter("guardado"));
 
-    // Si hubo un error se muestran los datos escritos; si no, los de la sesión
     Map<String, String> datos = (Map<String, String>) request.getAttribute("datos");
     if (datos == null) {
         datos = new HashMap<>();
