@@ -25,9 +25,8 @@ public class AutenticacionFilter implements Filter {
         HttpServletResponse response = (HttpServletResponse) res;
 
         String ruta = request.getRequestURI().substring(request.getContextPath().length());
-        boolean esPost = "POST".equalsIgnoreCase(request.getMethod());
 
-        if (esPublica(ruta, esPost)) {
+        if (esPublica(ruta)) {
             chain.doFilter(req, res);
             return;
         }
@@ -53,18 +52,18 @@ public class AutenticacionFilter implements Filter {
         chain.doFilter(req, res);
     }
 
-    private boolean esPublica(String ruta, boolean esPost) {
+    private boolean esPublica(String ruta) {
         return ruta.equals("/") || ruta.equals("/index.jsp")
                 || ruta.equals("/login") || ruta.equals("/registro")
                 || ruta.equals("/recuperar") || ruta.equals("/restablecer")
                 || ruta.equals("/prueba-api.html")
                 || ruta.startsWith("/css/") || ruta.startsWith("/js/")
-                || (ruta.startsWith("/api/") && esPost);
+                || ruta.startsWith("/api/");
     }
 
     private boolean requiereAdministrador(String ruta) {
         return ruta.equals("/listar") || ruta.equals("/eliminar")
-                || ruta.equals("/usuarios.jsp") || ruta.startsWith("/api/")
+                || ruta.equals("/usuarios.jsp")
                 || ruta.startsWith("/admin/");
     }
 
