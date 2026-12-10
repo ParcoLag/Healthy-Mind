@@ -105,7 +105,20 @@ Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo espe
 | ID | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|
 | CP-43 | Usar `prueba-api.html` para registrar un usuario por POST | Responde 201 y el usuario aparece en la base | Por ejecutar |
-| CP-44 | GET `/api/usuarios` sin sesión de administrador | Redirige al login o responde 403 | Por ejecutar |
+| CP-44 | GET `/api/usuarios` sin sesión | Responde 401 con `{"error": ...}` | Por ejecutar |
+| CP-52 | POST `/api/login` con credenciales correctas | 200 con los datos del usuario y sin contraseña | Por ejecutar |
+| CP-53 | POST `/api/login` con contraseña errada, y otro con el cuerpo vacío | 401 en el primero y 400 en el segundo | Por ejecutar |
+| CP-54 | POST `/api/usuarios` con un correo que ya existe | 409 | Por ejecutar |
+| CP-55 | POST `/api/usuarios` con contraseña de menos de 12 caracteres o edad 0 | 400 con el mensaje de validación | Por ejecutar |
+| CP-56 | POST `/api/usuarios` con `Content-Type: text/plain` | 415 | Por ejecutar |
+| CP-57 | GET `/api/usuarios` con un paciente con sesión | 403 | Por ejecutar |
+| CP-58 | GET `/api/usuarios/{id}` de otra persona siendo paciente, y de uno inexistente siendo administrador | 403 y 404 | Por ejecutar |
+| CP-59 | PUT `/api/usuarios/{id}` propio con datos válidos, y luego con edad 500 | 200 y 400 | Por ejecutar |
+| CP-60 | PUT enviando `tipoUsuario` siendo paciente, y degradando al único administrador | 403 y 409 | Por ejecutar |
+| CP-61 | DELETE `/api/usuarios/{id}` de un usuario de prueba, y luego el mismo id otra vez | 200 y 404 | Por ejecutar |
+| CP-62 | GET `/api/actividades`, POST `comenzar` dos veces y POST `completar` | 200; 201 y 409; 200 | Por ejecutar |
+| CP-63 | POST `/api/foros` con título de 2 letras, y con datos válidos | 400 y 201 | Por ejecutar |
+| CP-64 | POST `/api/foros/{id}/comentarios` en un tema cerrado | 409 | Por ejecutar |
 
 ## 4. Criterios de aceptación
 

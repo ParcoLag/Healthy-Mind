@@ -83,9 +83,12 @@ Para mostrar la recuperación de contraseña en una demostración, define tambi�
 | `/profesional/pacientes` | GET | Lista de pacientes | Profesional o administrador |
 | `/profesional/paciente?id=N` | GET, POST | Resultados y retroalimentación | Profesional o administrador |
 | `/admin/usuarios` | GET, POST | Administrar usuarios | Administrador |
-| `/api/usuarios` | GET, POST | API JSON de usuarios (GET solo administrador, POST registra) | Ver nota |
+| `/api/login`, `/api/logout` | POST | Iniciar y cerrar sesión por JSON | Público |
+| `/api/usuarios`, `/api/usuarios/{id}` | GET, POST, PUT, DELETE | CRUD de usuarios | POST público; resto con sesión y permisos |
+| `/api/actividades`, `/api/actividades/{id}/comenzar`, `/completar` | GET, POST | Consultar e iniciar o completar actividades | Con sesión |
+| `/api/foros`, `/api/foros/{id}`, `/api/foros/{id}/comentarios` | GET, POST | Consultar temas, crearlos y comentar | Con sesión |
 
-Nota: la página `prueba-api.html` permite probar la API de registro.
+La documentación completa de la API (parámetros, validaciones, códigos de respuesta y ejemplos para probarla) está en `docs/API.md`. La página `prueba-api.html` permite probar el registro.
 
 ## Estructura del proyecto
 

@@ -53,9 +53,9 @@ Al eliminar un usuario sus datos asociados se borran por las claves foráneas co
 - **Contraseñas:** `PasswordUtil` guarda `pbkdf2_sha256$600000$sal$hash`. La verificación compara el hash recalculado.
 - **Sesión:** al iniciar sesión se crea una sesión nueva y se cambia su identificador (`changeSessionId`) para evitar la fijación de sesión. Dura 30 minutos de inactividad. En la sesión no se guarda el hash.
 - **Autorización:** `AutenticacionFilter` (`@WebFilter("/*")`):
-  - rutas públicas: `/`, `/login`, `/registro`, `/recuperar`, `/restablecer`, `/css/`, `/js/`, `/prueba-api.html` y POST a `/api/`;
+  - rutas públicas: `/`, `/login`, `/registro`, `/recuperar`, `/restablecer`, `/css/`, `/js/`, `/prueba-api.html` y `/api/` (la API valida sesión y rol por su cuenta);
   - sin sesión redirige a `/login`;
-  - `/admin/`, `/api/` y las rutas heredadas `/listar` y `/eliminar` exigen rol ADMINISTRADOR (403 si no);
+  - `/admin/` y las rutas heredadas `/listar` y `/eliminar` exigen rol ADMINISTRADOR (403 si no);
   - `/profesional/` exige PROFESIONAL o ADMINISTRADOR.
   Además, cada servlet revisa los permisos finos: autor o administrador para borrar, solo administrador para cerrar temas, etc.
 - **Inyección SQL:** todas las consultas usan parámetros `?`.
@@ -107,12 +107,22 @@ Cualquier usuario crea temas y comenta. Pueden eliminar un comentario su autor o
 ### Roles
 El rol lo asigna solo el administrador desde `/admin/usuarios`. El registro siempre crea pacientes. No se puede eliminar ni degradar al último administrador, ni modificar la propia cuenta desde el panel.
 
-## 6. API JSON
+## 6. API REST
+
+La API vive bajo `/api/` y está documentada servicio por servicio en `docs/API.md`. Resumen:
+
+- `ApiSesionServlet`: `POST /api/login` y `POST /api/logout`.
+- `UsuariosApiServlet`: GET, POST, PUT y DELETE sobre `/api/usuarios` y `/api/usuarios/{id}`.
+- `ActividadesApiServlet`: GET y las acciones POST `comenzar` y `completar`.
+- `ForosApiServlet`: GET, crear tema y comentar.
+- `ApiUtil` reúne la lectura del JSON, las validaciones comunes y las respuestas de error.
+
+La autenticación usa la sesión HTTP. El filtro deja pasar todas las rutas `/api/` y cada servicio valida por su cuenta la sesión y el rol, para responder JSON con 401 o 403 en lugar de redirigir al login. Los cuerpos deben ser JSON, lo que impide que un formulario de otro sitio modifique datos con la sesión de la persona.
+
+Otro servicio JSON usado por las pantallas:
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| GET | `/api/usuarios` | Lista de usuarios sin contraseña (solo administrador con sesión) |
-| POST | `/api/usuarios` | Registra un usuario enviando JSON (`Content-Type: application/json`); responde 201 al crear |
 | POST | `/juegos/guardar` | Recibe `juego`, `intentos` o `ciclos`, y `duracion`; responde JSON con puntaje, récord, racha y logros nuevos |
 
 ## 7. Despliegue
