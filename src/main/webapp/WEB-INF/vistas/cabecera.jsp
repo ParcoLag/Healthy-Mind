@@ -1,9 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="healthymind.modelo.Usuario, healthymind.util.HtmlUtil" %>
-<%--
-  Cabecera común de las páginas con sesión. Antes de incluirla, la página
-  debe definir: String tituloPagina = "...";
---%>
 <%
     Usuario usuarioSesion = (Usuario) session.getAttribute("usuario");
     String ctx = request.getContextPath();
@@ -21,7 +17,6 @@
     <link rel="stylesheet" href="<%= ctx %>/css/estilos.css">
 </head>
 <body>
-<%-- Barra de navegación: los enlaces dependen del rol del usuario --%>
 <nav class="navbar navbar-expand-md bg-white border-bottom">
     <div class="container">
         <a class="navbar-brand marca" href="<%= ctx %>/inicio">HEALTHY<span>MIND</span></a>
@@ -34,9 +29,10 @@
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/inicio">Inicio</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/actividades">Actividades</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/progreso">Mi progreso</a></li>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/foro">Foro</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/perfil">Mi perfil</a></li>
                 <% if (usuarioSesion.esAdministrador()) { %>
-                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/listar">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/admin/usuarios">Usuarios</a></li>
                 <% } %>
             </ul>
             <a class="btn btn-light btn-sm position-relative me-2" href="<%= ctx %>/notificaciones" title="Notificaciones">🔔<% if (noLeidas > 0) { %><span class="badge text-bg-danger ms-1"><%= noLeidas %></span><% } %></a>

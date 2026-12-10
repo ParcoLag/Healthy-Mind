@@ -11,16 +11,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Acceso a la tabla usuario: consultas SQL con PreparedStatement.
- */
 public class UsuarioDAO {
 
     private static final String COLUMNAS = "id_usuario, nombre, edad, correo, contrasena, "
             + "nacionalidad, telefono, tipo_usuario, categoria_edad";
 
-    /** Registra un usuario nuevo; la contraseña se guarda con hash. */
-    public boolean insertar(Usuario usuario) {
+        public boolean insertar(Usuario usuario) {
         String categoria = usuario.getCategoriaEdad() != null
                 ? usuario.getCategoriaEdad() : Usuario.categoriaPorEdad(usuario.getEdad());
         String sql = "INSERT INTO usuario (nombre, edad, correo, contrasena, nacionalidad, "
@@ -45,8 +41,7 @@ public class UsuarioDAO {
         }
     }
 
-    /** Devuelve todos los usuarios (sin contraseña). */
-    public List<Usuario> listar() {
+        public List<Usuario> listar() {
         List<Usuario> usuarios = new ArrayList<>();
         String sql = "SELECT " + COLUMNAS + " FROM usuario ORDER BY id_usuario";
 
@@ -63,19 +58,16 @@ public class UsuarioDAO {
         return usuarios;
     }
 
-    /** Busca por correo e incluye el hash de la contraseña (para el login). */
-    public Usuario buscarPorCorreo(String correo) {
+        public Usuario buscarPorCorreo(String correo) {
         return buscar("SELECT " + COLUMNAS + " FROM usuario WHERE correo = ?", correo, true);
     }
 
-    /** Busca por id (sin contraseña). */
-    public Usuario buscarPorId(int idUsuario) {
+        public Usuario buscarPorId(int idUsuario) {
         return buscar("SELECT " + COLUMNAS + " FROM usuario WHERE id_usuario = ?",
                 String.valueOf(idUsuario), false);
     }
 
-    /** Actualiza los datos personales de un usuario (no cambia la contraseña). */
-    public boolean actualizar(Usuario usuario) {
+        public boolean actualizar(Usuario usuario) {
         String sql = "UPDATE usuario SET nombre = ?, edad = ?, correo = ?, nacionalidad = ?, "
                 + "telefono = ?, tipo_usuario = ?, categoria_edad = ? WHERE id_usuario = ?";
 
@@ -99,7 +91,22 @@ public class UsuarioDAO {
         }
     }
 
-    /** Cambia la contraseña de un usuario (se guarda con hash). */
+        public boolean actualizarTipo(int idUsuario, String tipoUsuario) {
+        String sql = "UPDATE usuario SET tipo_usuario = ? WHERE id_usuario = ?";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, tipoUsuario);
+            ps.setInt(2, idUsuario);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al cambiar el rol: " + e.getMessage());
+            return false;
+        }
+    }
+
     public boolean actualizarContrasena(int idUsuario, String contrasenaNueva) {
         String sql = "UPDATE usuario SET contrasena = ? WHERE id_usuario = ?";
 
@@ -116,8 +123,7 @@ public class UsuarioDAO {
         }
     }
 
-    /** Cuenta los usuarios de un tipo (sirve para no borrar al último administrador). */
-    public int contarPorTipo(String tipoUsuario) {
+        public int contarPorTipo(String tipoUsuario) {
         String sql = "SELECT COUNT(*) FROM usuario WHERE tipo_usuario = ?";
 
         try (Connection con = ConexionBD.obtenerConexion();
@@ -133,8 +139,7 @@ public class UsuarioDAO {
         }
     }
 
-    /** Elimina un usuario por su id. */
-    public boolean eliminar(int idUsuario) {
+        public boolean eliminar(int idUsuario) {
         String sql = "DELETE FROM usuario WHERE id_usuario = ?";
 
         try (Connection con = ConexionBD.obtenerConexion();
@@ -149,7 +154,6 @@ public class UsuarioDAO {
         }
     }
 
-    // Consulta común de búsqueda: el parámetro es texto o número según la consulta
     private Usuario buscar(String sql, String valor, boolean conClave) {
         try (Connection con = ConexionBD.obtenerConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -164,7 +168,6 @@ public class UsuarioDAO {
         }
     }
 
-    // Convierte una fila de la base de datos en un objeto Usuario
     private Usuario mapear(ResultSet rs, boolean conClave) throws SQLException {
         Usuario u = new Usuario();
         u.setIdUsuario(rs.getInt("id_usuario"));
