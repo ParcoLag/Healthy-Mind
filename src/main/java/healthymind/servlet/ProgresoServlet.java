@@ -2,6 +2,7 @@ package healthymind.servlet;
 
 import healthymind.dao.JuegoDAO;
 import healthymind.dao.LogroDAO;
+import healthymind.dao.RetroalimentacionDAO;
 import healthymind.modelo.Comparativa;
 import healthymind.modelo.Usuario;
 import healthymind.servicio.JuegoServicio;
@@ -17,12 +18,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Pantalla "Mi progreso": racha, comparación de sesiones, historial y logros (HU-05 y HU-06). */
 @WebServlet("/progreso")
 public class ProgresoServlet extends HttpServlet {
 
     private final JuegoDAO juegoDAO = new JuegoDAO();
     private final LogroDAO logroDAO = new LogroDAO();
+    private final RetroalimentacionDAO retroalimentacionDAO = new RetroalimentacionDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -44,6 +45,7 @@ public class ProgresoServlet extends HttpServlet {
         request.setAttribute("comparativas", comparativas);
         request.setAttribute("historial", juegoDAO.historial(id, 20));
         request.setAttribute("logros", logroDAO.listarConEstado(id));
+        request.setAttribute("retroalimentaciones", retroalimentacionDAO.listarPorPaciente(id, 10));
         request.getRequestDispatcher("/WEB-INF/vistas/progreso.jsp").forward(request, response);
     }
 }

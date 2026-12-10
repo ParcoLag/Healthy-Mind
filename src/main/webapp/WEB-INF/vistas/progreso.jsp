@@ -8,6 +8,7 @@
     List<Comparativa> comparativas = (List<Comparativa>) request.getAttribute("comparativas");
     List<SesionJuego> historial = (List<SesionJuego>) request.getAttribute("historial");
     List<Logro> logros = (List<Logro>) request.getAttribute("logros");
+    List<Retroalimentacion> retros = (List<Retroalimentacion>) request.getAttribute("retroalimentaciones");
     SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
 <h1 class="h4 fw-bold mb-3">Mi progreso</h1>
@@ -55,6 +56,24 @@
     </div></div></div>
 <% } %>
 </div>
+
+<h2 class="h5 fw-bold">Retroalimentación de tu profesional</h2>
+<% if (retros.isEmpty()) { %>
+    <p class="text-secondary mb-4">Todavía no has recibido retroalimentación.</p>
+<% } else { %>
+<div class="mb-4">
+<% for (Retroalimentacion r : retros) { %>
+    <div class="card tarjeta mb-2"><div class="card-body py-3">
+        <div><strong><%= HtmlUtil.escapar(r.getProfesional()) %></strong>
+            <small class="text-secondary ms-2"><%= formato.format(r.getFecha()) %></small></div>
+        <% if (r.getJuego() != null) { %>
+        <div class="small text-secondary">Sobre: <%= HtmlUtil.escapar(r.getJuego()) %> (<%= r.getPuntaje() %> pts)</div>
+        <% } %>
+        <div class="mt-1"><%= HtmlUtil.escapar(r.getMensaje()).replace("\n", "<br>") %></div>
+    </div></div>
+<% } %>
+</div>
+<% } %>
 
 <h2 class="h5 fw-bold">Historial</h2>
 <% if (historial.isEmpty()) { %>

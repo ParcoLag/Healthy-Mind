@@ -30,6 +30,9 @@
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/actividades">Actividades</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/progreso">Mi progreso</a></li>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/foro">Foro</a></li>
+                <% if (usuarioSesion.esProfesional() || usuarioSesion.esAdministrador()) { %>
+                <li class="nav-item"><a class="nav-link" href="<%= ctx %>/profesional/pacientes">Pacientes</a></li>
+                <% } %>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/perfil">Mi perfil</a></li>
                 <% if (usuarioSesion.esAdministrador()) { %>
                 <li class="nav-item"><a class="nav-link" href="<%= ctx %>/admin/usuarios">Usuarios</a></li>
