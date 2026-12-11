@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/usuarios/{{idPrueba}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 12000

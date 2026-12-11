@@ -11,7 +11,12 @@
     boolean enActividades = ruta.startsWith("/actividades") || ruta.startsWith("/juegos");
     boolean enProgreso = ruta.startsWith("/progreso");
     boolean enForo = ruta.startsWith("/foro");
-    boolean enPacientes = ruta.startsWith("/profesional");
+    boolean esStaff = usuarioSesion.esProfesional() || usuarioSesion.esAdministrador();
+    boolean enConsultas = ruta.startsWith("/consultas") || ruta.startsWith("/profesional/consultas");
+    boolean enPacientes = ruta.startsWith("/profesional") && !ruta.startsWith("/profesional/consultas");
+    healthymind.dao.ConsultaDAO consultaDao = new healthymind.dao.ConsultaDAO();
+    int consultasNuevas = esStaff ? consultaDao.contarNoLeidasProfesional()
+            : consultaDao.contarNoLeidasPaciente(usuarioSesion.getIdUsuario());
     boolean enPerfil = ruta.startsWith("/perfil");
     boolean enUsuarios = ruta.startsWith("/admin");
 %>
@@ -34,7 +39,8 @@
         <a class="item<%= enActividades ? " activo" : "" %>" href="<%= ctx %>/actividades"><i class="bi bi-controller"></i>Actividades</a>
         <a class="item<%= enProgreso ? " activo" : "" %>" href="<%= ctx %>/progreso"><i class="bi bi-graph-up-arrow"></i>Progreso</a>
         <a class="item<%= enForo ? " activo" : "" %>" href="<%= ctx %>/foro"><i class="bi bi-chat-heart"></i>Foro</a>
-        <% if (usuarioSesion.esProfesional() || usuarioSesion.esAdministrador()) { %>
+        <a class="item<%= enConsultas ? " activo" : "" %>" href="<%= ctx %><%= esStaff ? "/profesional/consultas" : "/consultas" %>"><i class="bi bi-chat-dots"></i>Consultas<% if (consultasNuevas > 0) { %><span style="position:absolute;top:2px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:.68rem;font-weight:800;line-height:18px;text-align:center"><%= consultasNuevas %></span><% } %></a>
+        <% if (esStaff) { %>
         <a class="item<%= enPacientes ? " activo" : "" %>" href="<%= ctx %>/profesional/pacientes"><i class="bi bi-people"></i>Pacientes</a>
         <% } %>
         <% if (usuarioSesion.esAdministrador()) { %>

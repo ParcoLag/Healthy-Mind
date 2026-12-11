@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "correo": "{{adminCorreo}}",
+      "contrasena": "{{adminClave}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Devuelve el rol ADMINISTRADOR", function () {
+          pm.expect(pm.response.json().tipoUsuario).to.eql('ADMINISTRADOR');
+      });
+      pm.test("No devuelve la contraseña", function () {
+          pm.expect(pm.response.json()).to.not.have.property('contrasena');
+      });
+    language: text/javascript
+order: 1000

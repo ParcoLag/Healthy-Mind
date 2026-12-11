@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e2e27b30-6f86-47b0-828d-ed5bc0074552
+
+localResources:
+  collections:
+    - ../docs/postman/HealthyMind API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/HealthyMind API: 4656230f-48de-4142-a999-2fc1561a6caf
