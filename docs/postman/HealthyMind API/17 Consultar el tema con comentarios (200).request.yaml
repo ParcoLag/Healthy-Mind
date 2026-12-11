@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/foros/{{idForo}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Incluye al menos un comentario", function () {
+          pm.expect(pm.response.json().comentarios.length).to.be.above(0);
+      });
+    language: text/javascript
+order: 17000

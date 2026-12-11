@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/usuarios"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Prueba Postman",
+      "edad": 22,
+      "correo": "{{correoPrueba}}",
+      "contrasena": "ClaveDePrueba123",
+      "nacionalidad": "Colombiana",
+      "telefono": "3111111111"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 409", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 6000

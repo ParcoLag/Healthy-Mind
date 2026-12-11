@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/usuarios"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Prueba Postman",
+      "edad": 22,
+      "correo": "{{correoPrueba}}",
+      "contrasena": "ClaveDePrueba123",
+      "nacionalidad": "Colombiana",
+      "telefono": "3111111111"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('correoPrueba', 'prueba' + Date.now() + '@correo.com');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Se crea como PACIENTE", function () {
+          pm.expect(pm.response.json().tipoUsuario).to.eql('PACIENTE');
+      });
+      pm.collectionVariables.set('idPrueba', pm.response.json().idUsuario);
+    language: text/javascript
+order: 5000

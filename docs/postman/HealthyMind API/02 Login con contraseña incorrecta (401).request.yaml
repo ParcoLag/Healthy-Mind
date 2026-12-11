@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "correo": "{{adminCorreo}}",
+      "contrasena": "incorrecta123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El código de estado es 401", function () {
+          pm.response.to.have.status(401);
+      });
+      pm.test("Devuelve un mensaje de error", function () {
+          pm.expect(pm.response.json()).to.have.property('error');
+      });
+    language: text/javascript
+order: 2000

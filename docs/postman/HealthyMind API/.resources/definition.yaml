@@ -1,0 +1,9 @@
+$kind: collection
+description: Pruebas funcionales de la API REST de HealthyMind. Ejecutar con el servidor encendido en localhost:8080.
+variables:
+  baseUrl: http://localhost:8080
+  adminCorreo: admin@correo.com
+  adminClave: Admin123
+  correoPrueba: ""
+  idPrueba: ""
+  idForo: ""
