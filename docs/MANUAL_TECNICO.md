@@ -9,7 +9,7 @@ Aplicación web por capas, con el patrón MVC sobre Servlets y JSP.
 | Vista | `WEB-INF/vistas/*.jsp`, `css/`, `js/` | Páginas HTML con Bootstrap y scripts de los juegos |
 | Controlador | `healthymind.servlet` | Recibe la petición, valida, llama a DAO o servicio y elige la vista |
 | Filtro | `healthymind.filtro` | `AutenticacionFilter` aplica sesión y roles a todas las rutas |
-| Servicio | `healthymind.servicio` | `JuegoServicio`: puntaje, racha y logros |
+| Servicio | `healthymind.servicio` | `JuegoServicio`: puntaje, racha y logros. `EvaluacionServicio`: puntaje, nivel y alerta de las evaluaciones |
 | Acceso a datos | `healthymind.dao` | Consultas SQL con `PreparedStatement` |
 | Modelo | `healthymind.modelo` | Clases con los datos |
 | Utilidades | `healthymind.util`, `healthymind.seguridad`, `healthymind.conexion` | Escape de HTML, sesión, hash de contraseñas, conexión JDBC |
@@ -25,7 +25,9 @@ Flujo típico: navegador, filtro de autenticación, servlet, DAO, MySQL, y de vu
 
 ## 3. Base de datos
 
-Script: `database/healthymind_completo.sql` (MySQL 8.0.16 o superior, por las restricciones CHECK). Para una base ya creada, `database/fase6_recuperacion.sql` agrega la tabla de recuperación.
+Script: `database/healthymind_completo.sql` (MySQL 8.0.16 o superior, por las restricciones CHECK). Crea las 20 tablas y los datos de prueba; borra y vuelve a crear la base `healthymind`, así que solo se usa para empezar de cero.
+
+Para una base que ya existe y tiene datos, se ejecutan solo los scripts de fase que falten, en orden: `fase6_recuperacion.sql`, `fase7_consultas.sql`, `fase8_evaluaciones.sql` y `fase9_restricciones_unique.sql`.
 
 | Tabla | Contenido | Relaciones |
 |---|---|---|
@@ -42,9 +44,17 @@ Script: `database/healthymind_completo.sql` (MySQL 8.0.16 o superior, por las re
 | `comentario` | Comentarios de un tema | Usuario y tema (CASCADE) |
 | `retroalimentacion` | Mensajes del profesional al paciente, opcionalmente ligados a una sesión | Profesional y paciente (CASCADE), sesión (SET NULL) |
 | `recuperacion_clave` | Enlaces de recuperación de contraseña: hash del token, vencimiento y si se usó | Usuario (CASCADE) |
+| `consulta_mensaje` | Mensajes entre un paciente y los profesionales (autor, texto, fecha y si fue leído) | Paciente y autor (CASCADE) |
+| `evaluacion_test` | Cuestionarios disponibles (PHQ-9, GAD-7 y Rosenberg) con descripción, instrucciones y fuente | Código único |
+| `evaluacion_pregunta` | Preguntas de cada cuestionario, con su orden y si se puntúan de forma inversa | Test (CASCADE), única por test y orden |
+| `evaluacion_opcion` | Opciones de respuesta y su valor | Test (CASCADE), única por test y valor |
+| `evaluacion_resultado` | Resultado de cada vez que un usuario responde: puntaje, máximo, nivel y alerta | Usuario y test (CASCADE) |
+| `evaluacion_respuesta` | Respuesta a cada pregunta de un resultado | Resultado y pregunta (CASCADE), única por resultado y pregunta |
 | `pqr` | Peticiones, quejas y reclamos (tabla del modelo, sin pantalla en esta versión) | Usuario (CASCADE) |
 
-Restricciones CHECK: edad entre 1 y 120, tipo de usuario, categoría de edad, estados de foro, actividad, usuario_actividad y pqr, tiempo de actividad mayor que 0, puntaje y duración de sesión.
+Restricciones UNIQUE adicionales: un usuario no puede tener dos filas para la misma actividad en `usuario_actividad` ni dos respuestas a la misma pregunta en `evaluacion_respuesta`.
+
+Restricciones CHECK: edad entre 1 y 120, tipo de usuario, categoría de edad, estados de foro, actividad, usuario_actividad y pqr, tiempo de actividad mayor que 0, puntaje y duración de sesión, y mensaje de consulta de al menos 2 caracteres.
 
 Al eliminar un usuario sus datos asociados se borran por las claves foráneas con `ON DELETE CASCADE`.
 
@@ -104,6 +114,24 @@ Cada logro nuevo genera una notificación. `INSERT IGNORE` sobre la clave única
 ### Foro
 Cualquier usuario crea temas y comenta. Pueden eliminar un comentario su autor o un administrador, y un tema su autor o un administrador. Solo un administrador cierra o reabre. Un tema cerrado rechaza comentarios en el servidor. Al comentar en un tema ajeno se notifica al autor.
 
+### Consultas
+El paciente escribe en `/consultas` (entre 2 y 1000 caracteres) y los profesionales responden desde `/profesional/consultas`, donde eligen al paciente. Cada mensaje queda como leído o no leído para quien lo recibe, y cuando un profesional responde el paciente recibe una notificación. La pantalla advierte que no es un servicio de urgencias y muestra la línea de emergencias 123. Solo los pacientes inician conversaciones.
+
+### Evaluaciones
+Hay tres cuestionarios cargados con `fase8_evaluaciones.sql`: PHQ-9 (9 preguntas, 0 a 3), GAD-7 (7 preguntas, 0 a 3) y Rosenberg (10 preguntas, algunas con puntuación inversa). `EvaluacionServicio` calcula el puntaje en el servidor, a partir de las respuestas, y rechaza respuestas incompletas o con valores no permitidos.
+
+| Cuestionario | Niveles según el puntaje |
+|---|---|
+| PHQ-9 | 0 a 4 Mínimo, 5 a 9 Leve, 10 a 14 Moderado, 15 a 19 Moderadamente severo, 20 o más Severo |
+| GAD-7 | 0 a 4 Mínima, 5 a 9 Leve, 10 a 14 Moderada, 15 o más Severa |
+| Rosenberg | 30 o más Elevada, 26 a 29 Media, menos de 26 Baja |
+
+- Se marca alerta cuando en PHQ-9 la pregunta 9 tiene una respuesta mayor que 0.
+- Se muestra un aviso de apoyo cuando el nivel es moderado o superior (PHQ-9 y GAD-7) o baja (Rosenberg).
+- El resultado se guarda con sus respuestas dentro de una transacción.
+- Los resultados solo los ven el propio usuario y los profesionales o administradores. Los cuestionarios son una orientación y no un diagnóstico.
+- En la ficha del paciente (`/profesional/paciente`) el profesional ve el resumen de actividad y las últimas evaluaciones, con una insignia de alerta cuando corresponde.
+
 ### Roles
 El rol lo asigna solo el administrador desde `/admin/usuarios`. El registro siempre crea pacientes. No se puede eliminar ni degradar al último administrador, ni modificar la propia cuenta desde el panel.
 
@@ -127,7 +155,7 @@ Otro servicio JSON usado por las pantallas:
 
 ## 7. Despliegue
 
-1. Crear la base con `database/healthymind_completo.sql`.
+1. Crear la base con `database/healthymind_completo.sql` (20 tablas). Si la base ya existe con datos, ejecutar solo los scripts de fase pendientes (ver sección 3).
 2. Definir `DB_CLAVE` en el servidor.
 3. Desarrollo: `mvn jetty:run`. Producción: `mvn package` y desplegar `target/healthymind.war` en un contenedor compatible con Jakarta Servlet 6 (Jetty 12 o Tomcat 10.1).
 4. Para otro servidor de base de datos o usuario, cambiar la constante `URL` y `USUARIO` en `ConexionBD`.
@@ -139,5 +167,8 @@ Otro servicio JSON usado por las pantallas:
 - La recuperación de contraseña es de demostración: sin `RECUPERACION_DEMO` el enlace solo sale por consola, y con ella quien conozca un correo registrado puede restablecer esa cuenta. No debe activarse en producción.
 - Pendiente: enviar el enlace por correo real y pedir confirmación del correo al crear la cuenta (requiere servidor SMTP y credenciales en variables de entorno).
 - Bootstrap se carga desde un CDN, por lo que se necesita internet.
-- No hay pruebas automatizadas; las pruebas son manuales (ver `PLAN_DE_PRUEBAS.md`).
+- No hay pruebas automatizadas; las pruebas son manuales y con Postman (ver `PLAN_DE_PRUEBAS.md`).
+- Consultas y Evaluaciones se probaron manualmente y aún no tienen casos formales en el plan de pruebas.
+- Cada petición abre su propia conexión a la base de datos; no hay un pool de conexiones.
+- Los cuestionarios de evaluación no son un diagnóstico y no hay asignación de profesional a paciente.
 - La tabla `pqr` existe en el modelo pero no tiene pantallas.

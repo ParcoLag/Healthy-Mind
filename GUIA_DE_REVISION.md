@@ -18,11 +18,11 @@ El código fuente completo está en la carpeta `src/`.
 
 | Capa | Carpeta | Contenido |
 |---|---|---|
-| Modelo | `src/main/java/healthymind/modelo` | 10 clases: Usuario, Actividad, Foro, Comentario, Logro, SesionJuego, etc. |
-| Acceso a datos (DAO) | `src/main/java/healthymind/dao` | 9 clases con consultas JDBC (`PreparedStatement`) |
-| Lógica de negocio | `src/main/java/healthymind/servicio` | `JuegoServicio` (puntajes, rachas y logros) |
-| Controlador | `src/main/java/healthymind/servlet` | 26 servlets (`LoginServlet`, `RegistroServlet`, `ForoServlet`, `ActividadesServlet`, etc.) |
-| Vista | `src/main/webapp/WEB-INF/vistas` | 18 páginas JSP (`login.jsp`, `registro.jsp`, `inicio.jsp`, `foro.jsp`, etc.) |
+| Modelo | `src/main/java/healthymind/modelo` | 17 clases: Usuario, Actividad, Foro, Comentario, Logro, SesionJuego, ResultadoEvaluacion, ConsultaMensaje, etc. |
+| Acceso a datos (DAO) | `src/main/java/healthymind/dao` | 12 clases con consultas JDBC (`PreparedStatement`) |
+| Lógica de negocio | `src/main/java/healthymind/servicio` | `JuegoServicio` (puntajes, rachas y logros) y `EvaluacionServicio` (puntaje y nivel de las evaluaciones) |
+| Controlador | `src/main/java/healthymind/servlet` | 31 servlets (`LoginServlet`, `RegistroServlet`, `ForoServlet`, `ActividadesServlet`, etc.) |
+| Vista | `src/main/webapp/WEB-INF/vistas` | 23 páginas JSP (`login.jsp`, `registro.jsp`, `inicio.jsp`, `foro.jsp`, etc.) |
 | Seguridad y utilidades | `filtro`, `seguridad`, `util`, `conexion` | Filtro de autenticación por roles, hash de contraseñas PBKDF2, conexión a la base |
 
 Flujo de una petición: el navegador envía el formulario o la URL, el filtro valida la sesión y el rol, el **servlet** (controlador) llama a los **DAO** y servicios (modelo), y reenvía el resultado a una **JSP** (vista).

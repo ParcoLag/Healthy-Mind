@@ -22,7 +22,7 @@ Aprendiz: Luis David González Ortiz.
 
 ## Instalación y ejecución
 
-1. Crear la base de datos con el script `database/healthymind_completo.sql` (MySQL Workbench: abrir el archivo y ejecutar todo). El script borra y recrea la base `healthymind`, con sus 14 tablas y los datos de prueba. Si ya tienes la base creada y solo quieres agregar la recuperación de contraseña, ejecuta `database/fase6_recuperacion.sql`.
+1. Crear la base de datos con el script `database/healthymind_completo.sql` (MySQL Workbench: abrir el archivo y ejecutar todo). El script borra y recrea la base `healthymind`, con sus 20 tablas y los datos de prueba. Si ya tienes la base creada con datos y solo te faltan partes, ejecuta en orden los scripts de fase que no hayas corrido: `fase6_recuperacion.sql`, `fase7_consultas.sql`, `fase8_evaluaciones.sql` y `fase9_restricciones_unique.sql`.
 2. Abrir una terminal en la carpeta del proyecto (donde está `pom.xml`) y ejecutar, con la clave de tu MySQL:
 
    ```

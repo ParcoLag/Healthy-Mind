@@ -16,18 +16,20 @@ Comprobar que el software cumple las historias de usuario HU-01 a HU-11 y que la
 
 Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo esperado. **Por ejecutar** si todavía no se ha registrado.
 
+Estado actual: 64 casos, 63 aprobados y 1 por ejecutar (CP-60). El CP-60 degrada al único administrador: se ejecuta solo cuando haya al menos dos cuentas de administrador, para no dejar el sistema sin uno.
+
 ### 3.1 Registro e inicio de sesión (HU-01, HU-02, HU-08)
 
 | ID | HU | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|---|
 | CP-01 | HU-02 | Iniciar sesión con cada cuenta de prueba | Entra a Inicio y el menú corresponde al rol | Aprobado |
-| CP-02 | HU-02 | Iniciar sesión con un correo no registrado | Mensaje "Cuenta inexistente" | Por ejecutar |
-| CP-03 | HU-02 | Iniciar sesión con contraseña errónea | Mensaje "Contraseña incorrecta" | Por ejecutar |
+| CP-02 | HU-02 | Iniciar sesión con un correo no registrado | Mensaje "Cuenta inexistente" | Aprobado |
+| CP-03 | HU-02 | Iniciar sesión con contraseña errónea | Mensaje "Contraseña incorrecta" | Aprobado |
 | CP-04 | HU-01, HU-08 | Registrar una cuenta con edad 20 y otra con 65, sin elegir categoría | Quedan como joven y adulto mayor | Aprobado |
-| CP-05 | HU-01 | Registrar con un correo ya existente | Mensaje "Ya existe una cuenta con ese correo" | Por ejecutar |
-| CP-06 | HU-01 | Registrar con contraseña de menos de 8 caracteres o confirmación distinta | El formulario muestra el error y conserva los datos | Por ejecutar |
-| CP-07 | HU-02 | Abrir `/inicio` sin sesión | Redirige a `/login` | Por ejecutar |
-| CP-08 | HU-02 | Cerrar sesión | Vuelve al login con el aviso de sesión cerrada | Por ejecutar |
+| CP-05 | HU-01 | Registrar con un correo ya existente | Mensaje "Ya existe una cuenta con ese correo" | Aprobado |
+| CP-06 | HU-01 | Registrar con contraseña de menos de 8 caracteres o confirmación distinta | El formulario muestra el error y conserva los datos | Aprobado |
+| CP-07 | HU-02 | Abrir `/inicio` sin sesión | Redirige a `/login` | Aprobado |
+| CP-08 | HU-02 | Cerrar sesión | Vuelve al login con el aviso de sesión cerrada | Aprobado |
 
 ### 3.2 Perfil y cuenta (HU-03, HU-04)
 
@@ -50,10 +52,10 @@ Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo espe
 | CP-18 | HU-06 | Jugar de nuevo | Compara con la sesión anterior (diferencia de puntos) | Aprobado |
 | CP-19 | HU-05 | Completar 3 ciclos de respiración | 300 puntos y logros "Respira hondo" y "Explorador" | Aprobado |
 | CP-20 | HU-05 | Pulsar Detener a mitad de la respiración | No se guarda ninguna sesión | Aprobado |
-| CP-21 | HU-05 | Jugar memoria con usuarios de distinta categoría de edad | El tablero tiene 6 parejas (12 cartas) para todos | Por ejecutar |
+| CP-21 | HU-05 | Jugar memoria con usuarios de distinta categoría de edad | El tablero tiene 6 parejas (12 cartas) para todos | Aprobado |
 | CP-22 | HU-06 | Abrir Mi progreso | Racha, comparación por juego, logros e historial | Aprobado |
 | CP-23 | HU-05 | Revisar la campana tras desbloquear logros | Notificaciones nuevas; "Marcar todas como leídas" quita el contador | Aprobado |
-| CP-24 | HU-05 | Enviar a `/juegos/guardar` datos fuera de rango | Responde 400 y no guarda | Por ejecutar |
+| CP-24 | HU-05 | Enviar a `/juegos/guardar` datos fuera de rango | Responde 400 y no guarda | Aprobado |
 
 ### 3.4 Foro y moderación (HU-07, HU-10)
 
@@ -65,7 +67,7 @@ Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo espe
 | CP-28 | HU-10 | Administrador cierra un tema | Nadie puede comentar | Aprobado |
 | CP-29 | HU-10 | Administrador reabre el tema | Vuelve a admitir comentarios | Aprobado |
 | CP-30 | HU-10 | Administrador elimina un comentario y un tema ajenos | Se eliminan | Aprobado |
-| CP-31 | HU-10 | Un paciente intenta cerrar un tema ajeno por URL | 403 | Por ejecutar |
+| CP-31 | HU-10 | Un paciente intenta cerrar un tema ajeno por URL | 403 | Aprobado |
 
 ### 3.5 Administración de usuarios (HU-09)
 
@@ -92,39 +94,40 @@ Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo espe
 
 | ID | HU | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-45 | HU-02 | En el login pulsar "¿Olvidaste tu contraseña?" y enviar un correo registrado (con `RECUPERACION_DEMO=true`) | Aviso de enlace generado y enlace visible en pantalla | Por ejecutar |
-| CP-46 | HU-02 | Abrir el enlace, escribir y confirmar una contraseña nueva | Redirige al login con aviso; entra con la contraseña nueva | Por ejecutar |
-| CP-47 | HU-02 | Abrir otra vez el mismo enlace | Muestra que el enlace no es válido o ya fue usado | Por ejecutar |
-| CP-48 | HU-02 | Generar dos enlaces seguidos para la misma cuenta y abrir el primero | El primero ya no es válido | Por ejecutar |
-| CP-49 | HU-02 | Restablecer con contraseña de menos de 8 caracteres o confirmación distinta | Muestra el error y mantiene el formulario | Por ejecutar |
-| CP-50 | HU-02 | Solicitar la recuperación de un correo que no existe | Mismo aviso que con un correo real y sin enlace | Por ejecutar |
-| CP-51 | HU-02 | Sin `RECUPERACION_DEMO`, solicitar la recuperación | No aparece enlace en pantalla; sale en la consola del servidor | Por ejecutar |
+| CP-45 | HU-02 | En el login pulsar "¿Olvidaste tu contraseña?" y enviar un correo registrado (con `RECUPERACION_DEMO=true`) | Aviso de enlace generado y enlace visible en pantalla | Aprobado |
+| CP-46 | HU-02 | Abrir el enlace, escribir y confirmar una contraseña nueva | Redirige al login con aviso; entra con la contraseña nueva | Aprobado |
+| CP-47 | HU-02 | Abrir otra vez el mismo enlace | Muestra que el enlace no es válido o ya fue usado | Aprobado |
+| CP-48 | HU-02 | Generar dos enlaces seguidos para la misma cuenta y abrir el primero | El primero ya no es válido | Aprobado |
+| CP-49 | HU-02 | Restablecer con contraseña de menos de 8 caracteres o confirmación distinta | Muestra el error y mantiene el formulario | Aprobado |
+| CP-50 | HU-02 | Solicitar la recuperación de un correo que no existe | Mismo aviso que con un correo real y sin enlace | Aprobado |
+| CP-51 | HU-02 | Sin `RECUPERACION_DEMO`, solicitar la recuperación | No aparece enlace en pantalla; sale en la consola del servidor | Aprobado |
 
 ### 3.8 API
 
 | ID | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|
-| CP-43 | Usar `prueba-api.html` para registrar un usuario por POST | Responde 201 y el usuario aparece en la base | Por ejecutar |
-| CP-44 | GET `/api/usuarios` sin sesión | Responde 401 con `{"error": ...}` | Por ejecutar |
-| CP-52 | POST `/api/login` con credenciales correctas | 200 con los datos del usuario y sin contraseña | Por ejecutar |
-| CP-53 | POST `/api/login` con contraseña errada, y otro con el cuerpo vacío | 401 en el primero y 400 en el segundo | Por ejecutar |
-| CP-54 | POST `/api/usuarios` con un correo que ya existe | 409 | Por ejecutar |
-| CP-55 | POST `/api/usuarios` con contraseña de menos de 12 caracteres o edad 0 | 400 con el mensaje de validación | Por ejecutar |
-| CP-56 | POST `/api/usuarios` con `Content-Type: text/plain` | 415 | Por ejecutar |
-| CP-57 | GET `/api/usuarios` con un paciente con sesión | 403 | Por ejecutar |
-| CP-58 | GET `/api/usuarios/{id}` de otra persona siendo paciente, y de uno inexistente siendo administrador | 403 y 404 | Por ejecutar |
-| CP-59 | PUT `/api/usuarios/{id}` propio con datos válidos, y luego con edad 500 | 200 y 400 | Por ejecutar |
+| CP-43 | Usar `prueba-api.html` para registrar un usuario por POST | Responde 201 y el usuario aparece en la base | Aprobado |
+| CP-44 | GET `/api/usuarios` sin sesión | Responde 401 con `{"error": ...}` | Aprobado |
+| CP-52 | POST `/api/login` con credenciales correctas | 200 con los datos del usuario y sin contraseña | Aprobado |
+| CP-53 | POST `/api/login` con contraseña errada, y otro con el cuerpo vacío | 401 en el primero y 400 en el segundo | Aprobado |
+| CP-54 | POST `/api/usuarios` con un correo que ya existe | 409 | Aprobado |
+| CP-55 | POST `/api/usuarios` con contraseña de menos de 12 caracteres o edad 0 | 400 con el mensaje de validación | Aprobado |
+| CP-56 | POST `/api/usuarios` con `Content-Type: text/plain` | 415 | Aprobado |
+| CP-57 | GET `/api/usuarios` con un paciente con sesión | 403 | Aprobado |
+| CP-58 | GET `/api/usuarios/{id}` de otra persona siendo paciente, y de uno inexistente siendo administrador | 403 y 404 | Aprobado |
+| CP-59 | PUT `/api/usuarios/{id}` propio con datos válidos, y luego con edad 500 | 200 y 400 | Aprobado |
 | CP-60 | PUT enviando `tipoUsuario` siendo paciente, y degradando al único administrador | 403 y 409 | Por ejecutar |
-| CP-61 | DELETE `/api/usuarios/{id}` de un usuario de prueba, y luego el mismo id otra vez | 200 y 404 | Por ejecutar |
-| CP-62 | GET `/api/actividades`, POST `comenzar` dos veces y POST `completar` | 200; 201 y 409; 200 | Por ejecutar |
-| CP-63 | POST `/api/foros` con título de 2 letras, y con datos válidos | 400 y 201 | Por ejecutar |
-| CP-64 | POST `/api/foros/{id}/comentarios` en un tema cerrado | 409 | Por ejecutar |
+| CP-61 | DELETE `/api/usuarios/{id}` de un usuario de prueba, y luego el mismo id otra vez | 200 y 404 | Aprobado |
+| CP-62 | GET `/api/actividades`, POST `comenzar` dos veces y POST `completar` | 200; 201 y 409; 200 | Aprobado |
+| CP-63 | POST `/api/foros` con título de 2 letras, y con datos válidos | 400 y 201 | Aprobado |
+| CP-64 | POST `/api/foros/{id}/comentarios` en un tema cerrado | 409 | Aprobado |
 
 ## 4. Criterios de aceptación
 
 - Todos los casos críticos (inicio de sesión, permisos por rol, juegos, foro, administración) aprobados.
 - Ningún error de servidor (500) durante el recorrido completo.
-- Los casos "Por ejecutar" se registran antes de la entrega final.
+- Queda por ejecutar el CP-60, por la razón explicada en la sección 3.
+- Consultas y Evaluaciones se probaron manualmente y todavía no tienen casos formales numerados en este plan.
 
 ## 5. Registro de defectos encontrados durante el desarrollo
 
