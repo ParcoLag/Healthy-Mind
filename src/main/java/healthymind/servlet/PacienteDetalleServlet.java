@@ -1,8 +1,10 @@
 package healthymind.servlet;
 
+import healthymind.dao.EvaluacionDAO;
 import healthymind.dao.JuegoDAO;
 import healthymind.dao.LogroDAO;
 import healthymind.dao.NotificacionDAO;
+import healthymind.dao.ActividadPacienteDAO;
 import healthymind.dao.RetroalimentacionDAO;
 import healthymind.dao.UsuarioDAO;
 import healthymind.modelo.Comparativa;
@@ -32,6 +34,8 @@ public class PacienteDetalleServlet extends HttpServlet {
     private final LogroDAO logroDAO = new LogroDAO();
     private final RetroalimentacionDAO retroalimentacionDAO = new RetroalimentacionDAO();
     private final NotificacionDAO notificacionDAO = new NotificacionDAO();
+    private final EvaluacionDAO evaluacionDAO = new EvaluacionDAO();
+    private final ActividadPacienteDAO actividadPacienteDAO = new ActividadPacienteDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -124,6 +128,8 @@ public class PacienteDetalleServlet extends HttpServlet {
         request.setAttribute("comparativas", comparativas);
         request.setAttribute("historial", juegoDAO.historial(id, 30));
         request.setAttribute("retroalimentaciones", retroalimentacionDAO.listarPorPaciente(id, 20));
+        request.setAttribute("resumen", actividadPacienteDAO.resumen(id));
+        request.setAttribute("ultimasEvaluaciones", evaluacionDAO.ultimosPorTest(id));
     }
 
     private int entero(String texto) {

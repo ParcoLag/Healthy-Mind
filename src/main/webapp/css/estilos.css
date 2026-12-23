@@ -107,7 +107,7 @@ h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
 .menu-lateral a.item.activo::after { bottom: -18px; border-top-right-radius: 18px; box-shadow: 6px -6px 0 6px var(--fondo); }
 
 .contenido { margin-left: var(--ancho-menu); min-height: 100vh; }
-.barra-superior { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.5rem; }
+.barra-superior { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.5rem; max-width: 1180px; margin: 0 auto; }
 .barra-superior .titulo { font-weight: 800; font-size: 1.15rem; margin: 0; flex: 1; }
 .barra-superior .boton-icono { position: relative; display: inline-flex; width: 42px; height: 42px; align-items: center;
   justify-content: center; border-radius: 50%; background: #fff; color: var(--verde-700); font-size: 1.15rem;
@@ -121,7 +121,7 @@ h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
 .usuario-chip small { display: block; color: var(--azul-700); font-weight: 700; font-size: .66rem; line-height: 1; letter-spacing: .04em; }
 .avatar { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center;
   background: var(--azul-500); color: #fff; border-radius: 50%; font-weight: 800; font-size: .85rem; }
-.area-principal { padding: .25rem 1.5rem 2rem; max-width: 1180px; }
+.area-principal { padding: .25rem 1.5rem 2rem; max-width: 1180px; margin: 0 auto; }
 .pie-pagina { padding: 1.5rem; text-align: center; font-size: .75rem; color: var(--tinta-suave); }
 
 .volver { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .95rem .4rem .75rem; margin-bottom: 1rem;

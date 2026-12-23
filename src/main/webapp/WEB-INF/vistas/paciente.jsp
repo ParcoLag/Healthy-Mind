@@ -34,6 +34,52 @@
         <div class="text-secondary">Logros</div><div class="h2 fw-bold mb-0"><%= logrosDesbloqueados %></div></div></div></div>
 </div>
 
+<%
+    ActividadPaciente act = (ActividadPaciente) request.getAttribute("resumen");
+    List<ResultadoEvaluacion> evaluaciones = (List<ResultadoEvaluacion>) request.getAttribute("ultimasEvaluaciones");
+%>
+<h2 class="h5 fw-bold">Resumen de actividad en HealthyMind</h2>
+<div class="card tarjeta mb-4"><div class="card-body">
+    <div class="row g-3">
+        <div class="col-6 col-md-4"><div class="text-secondary small">Actividades</div>
+            <div class="fw-bold"><%= act.getActividadesCompletadas() %> completadas · <%= act.getActividadesEnProgreso() %> en progreso</div></div>
+        <div class="col-6 col-md-4"><div class="text-secondary small">Juegos</div>
+            <div class="fw-bold"><%= act.getSesionesJuego() %> sesiones<%= act.getUltimaSesion() == null ? "" : " · última " + formato.format(act.getUltimaSesion()) %></div></div>
+        <div class="col-6 col-md-4"><div class="text-secondary small">Foro</div>
+            <div class="fw-bold"><%= act.getTemasForo() %> temas · <%= act.getComentariosForo() %> comentarios</div></div>
+        <div class="col-6 col-md-4"><div class="text-secondary small">Consultas enviadas</div>
+            <div class="fw-bold"><%= act.getMensajesConsulta() %><%= act.getUltimaConsulta() == null ? "" : " · última " + formato.format(act.getUltimaConsulta()) %></div></div>
+        <div class="col-6 col-md-4"><div class="text-secondary small">Retroalimentación recibida</div>
+            <div class="fw-bold"><%= act.getRetroalimentaciones() %></div></div>
+        <div class="col-6 col-md-4"><div class="text-secondary small">Evaluaciones realizadas</div>
+            <div class="fw-bold"><%= act.getEvaluaciones() %><%= act.getUltimaEvaluacion() == null ? "" : " · última " + formato.format(act.getUltimaEvaluacion()) %></div></div>
+    </div>
+    <hr>
+    <a class="btn btn-sm btn-outline-primary" href="<%= ctx %>/profesional/consultas?paciente=<%= paciente.getIdUsuario() %>"><i class="bi bi-chat-dots me-1"></i>Ver o responder consultas</a>
+</div></div>
+
+<h2 class="h5 fw-bold">Evaluaciones (última de cada tipo)</h2>
+<% if (evaluaciones.isEmpty()) { %>
+    <div class="alert alert-info">Este paciente todavía no ha respondido evaluaciones.</div>
+<% } else { %>
+<div class="card tarjeta mb-4"><div class="table-responsive">
+<table class="table align-middle mb-0">
+    <thead><tr><th>Evaluación</th><th>Fecha</th><th class="text-center">Puntaje</th><th>Nivel</th><th></th></tr></thead>
+    <tbody>
+    <% for (ResultadoEvaluacion ev : evaluaciones) { %>
+        <tr>
+            <td class="fw-bold"><%= HtmlUtil.escapar(ev.getNombreTest()) %>
+                <% if (ev.isAlerta()) { %><span class="badge text-bg-danger ms-1">Alerta de riesgo</span><% } %></td>
+            <td><%= formato.format(ev.getFecha()) %></td>
+            <td class="text-center"><%= ev.getPuntaje() %> / <%= ev.getPuntajeMax() %></td>
+            <td><%= HtmlUtil.escapar(ev.getNivel()) %></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="<%= ctx %>/evaluaciones/resultado?id=<%= ev.getIdResultado() %>">Ver</a></td>
+        </tr>
+    <% } %>
+    </tbody>
+</table></div></div>
+<% } %>
+
 <h2 class="h5 fw-bold">Evolución por juego</h2>
 <div class="row g-3 mb-4">
 <% for (Comparativa c : comparativas) { %>
