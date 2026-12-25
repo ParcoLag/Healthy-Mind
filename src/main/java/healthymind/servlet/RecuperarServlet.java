@@ -10,14 +10,18 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet("/recuperar")
 public class RecuperarServlet extends HttpServlet {
 
     private static final String VISTA = "/WEB-INF/vistas/recuperar.jsp";
     private static final int MINUTOS_VALIDEZ = 15;
+    private static final String RESULTADO = "recuperarResultado";
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
     private final RecuperacionDAO recuperacionDAO = new RecuperacionDAO();
@@ -25,6 +29,16 @@ public class RecuperarServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        HttpSession sesion = request.getSession(false);
+        if (sesion != null) {
+            Object resultado = sesion.getAttribute(RESULTADO);
+            if (resultado instanceof Map) {
+                for (Map.Entry<?, ?> dato : ((Map<?, ?>) resultado).entrySet()) {
+                    request.setAttribute((String) dato.getKey(), dato.getValue());
+                }
+                sesion.removeAttribute(RESULTADO);
+            }
+        }
         request.getRequestDispatcher(VISTA).forward(request, response);
     }
 
@@ -42,6 +56,7 @@ public class RecuperarServlet extends HttpServlet {
             return;
         }
 
+        Map<String, Object> resultado = new HashMap<>();
         Usuario usuario = usuarioDAO.buscarPorCorreo(correo);
         if (usuario != null) {
             String token = TokenUtil.generar();
@@ -50,13 +65,14 @@ public class RecuperarServlet extends HttpServlet {
                         + request.getServerPort() + request.getContextPath() + "/restablecer?token=" + token;
                 System.out.println("[Recuperación de contraseña] " + correo + " -> " + enlace);
                 if ("true".equalsIgnoreCase(System.getenv("RECUPERACION_DEMO"))) {
-                    request.setAttribute("enlaceDemo", enlace);
+                    resultado.put("enlaceDemo", enlace);
                 }
             }
         }
 
-        request.setAttribute("enviado", true);
-        request.setAttribute("minutos", MINUTOS_VALIDEZ);
-        request.getRequestDispatcher(VISTA).forward(request, response);
+        resultado.put("enviado", true);
+        resultado.put("minutos", MINUTOS_VALIDEZ);
+        request.getSession().setAttribute(RESULTADO, resultado);
+        response.sendRedirect(request.getContextPath() + "/recuperar");
     }
 }

@@ -10,7 +10,7 @@ Se adopta como estándar las **convenciones de código de Java** (Oracle / Googl
 | Elemento | Regla | Ejemplo |
 |---|---|---|
 | Paquetes | minúsculas, sin guiones | `healthymind.dao` |
-| Clases | PascalCase, sustantivos | `UsuarioDAO`, `RegistrarUsuarioServlet` |
+| Clases | PascalCase, sustantivos | `UsuarioDAO`, `RegistroServlet` |
 | Métodos | camelCase, empiezan con verbo | `insertar()`, `listar()`, `obtenerConexion()` |
 | Variables | camelCase, nombres que explican su uso | `usuarioDAO`, `nombre` |
 | Constantes | MAYÚSCULAS con guion bajo | `TIPO_POR_DEFECTO` |
@@ -22,7 +22,10 @@ Se adopta como estándar las **convenciones de código de Java** (Oracle / Googl
 - `healthymind.modelo`: clases que representan los datos (Usuario).
 - `healthymind.dao`: acceso a la base de datos (consultas SQL).
 - `healthymind.servlet`: controladores que reciben las peticiones web.
-- `healthymind.seguridad` y `healthymind.util`: utilidades (hash de contraseñas, escape de HTML).
+- `healthymind.servicio`: reglas de negocio que usan varios DAO (puntajes, rachas, logros y evaluaciones).
+- `healthymind.filtro`: filtro de autenticación y de roles que se aplica a todas las rutas.
+- `healthymind.principal`: clase de arranque del servidor.
+- `healthymind.seguridad` y `healthymind.util`: utilidades (hash de contraseñas, escape de HTML, tokens y respuestas de la API).
 - `src/main/webapp`: páginas HTML y JSP con Bootstrap.
 
 ## 3. Formato

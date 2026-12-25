@@ -88,7 +88,7 @@ Para mostrar la recuperación de contraseña en una demostración, define tambi�
 | `/api/actividades`, `/api/actividades/{id}/comenzar`, `/completar` | GET, POST | Consultar e iniciar o completar actividades | Con sesión |
 | `/api/foros`, `/api/foros/{id}`, `/api/foros/{id}/comentarios` | GET, POST | Consultar temas, crearlos y comentar | Con sesión |
 
-La documentación completa de la API (parámetros, validaciones, códigos de respuesta y ejemplos para probarla) está en `docs/API.md`. La página `prueba-api.html` permite probar el registro.
+La documentación completa de la API (parámetros, validaciones, códigos de respuesta y ejemplos para probarla) está en `docs/API.md`. La página `prueba-api.html` permite probar el registro y requiere haber iniciado sesión.
 
 ## Estructura del proyecto
 

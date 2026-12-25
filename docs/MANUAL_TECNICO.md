@@ -63,7 +63,7 @@ Al eliminar un usuario sus datos asociados se borran por las claves foráneas co
 - **Contraseñas:** `PasswordUtil` guarda `pbkdf2_sha256$600000$sal$hash`. La verificación compara el hash recalculado.
 - **Sesión:** al iniciar sesión se crea una sesión nueva y se cambia su identificador (`changeSessionId`) para evitar la fijación de sesión. Dura 30 minutos de inactividad. En la sesión no se guarda el hash.
 - **Autorización:** `AutenticacionFilter` (`@WebFilter("/*")`):
-  - rutas públicas: `/`, `/login`, `/registro`, `/recuperar`, `/restablecer`, `/css/`, `/js/`, `/prueba-api.html` y `/api/` (la API valida sesión y rol por su cuenta);
+  - rutas públicas: `/`, `/login`, `/registro`, `/recuperar`, `/restablecer`, `/css/`, `/js/` y `/api/` (la API valida sesión y rol por su cuenta). La página de pruebas `prueba-api.html` requiere haber iniciado sesión;
   - sin sesión redirige a `/login`;
   - `/admin/` y las rutas heredadas `/listar` y `/eliminar` exigen rol ADMINISTRADOR (403 si no);
   - `/profesional/` exige PROFESIONAL o ADMINISTRADOR.

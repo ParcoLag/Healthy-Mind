@@ -106,7 +106,7 @@ Estado actual: 64 casos, 63 aprobados y 1 por ejecutar (CP-60). El CP-60 degrada
 
 | ID | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|
-| CP-43 | Usar `prueba-api.html` para registrar un usuario por POST | Responde 201 y el usuario aparece en la base | Aprobado |
+| CP-43 | Con la sesión iniciada, usar `prueba-api.html` para registrar un usuario por POST | Responde 201 y el usuario aparece en la base | Aprobado |
 | CP-44 | GET `/api/usuarios` sin sesión | Responde 401 con `{"error": ...}` | Aprobado |
 | CP-52 | POST `/api/login` con credenciales correctas | 200 con los datos del usuario y sin contraseña | Aprobado |
 | CP-53 | POST `/api/login` con contraseña errada, y otro con el cuerpo vacío | 401 en el primero y 400 en el segundo | Aprobado |
