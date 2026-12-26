@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8080/api/usuarios/19
+description: ""
+url: http://localhost:8080/api/usuarios/19
+method: PUT
+body:
+  type: json
+  content: '{ "nombre": "carlos carlitos", "edad": 22, "nacionalidad": "Colombiana", "telefono": "3111111111", "tipoUsuario": "ADMINISTRADOR" }'
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 3000

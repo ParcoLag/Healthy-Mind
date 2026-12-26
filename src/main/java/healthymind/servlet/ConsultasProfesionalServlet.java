@@ -27,9 +27,10 @@ public class ConsultasProfesionalServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        Usuario profesional = SesionUtil.usuarioActual(request);
         String parametro = request.getParameter("paciente");
         if (parametro == null || parametro.isBlank()) {
-            request.setAttribute("conversaciones", consultaDAO.resumenConversaciones());
+            request.setAttribute("conversaciones", consultaDAO.resumenConversaciones(profesional.getIdUsuario()));
             request.getRequestDispatcher(VISTA).forward(request, response);
             return;
         }
@@ -37,6 +38,10 @@ public class ConsultasProfesionalServlet extends HttpServlet {
         Usuario paciente = buscarPaciente(request);
         if (paciente == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "El paciente no existe.");
+            return;
+        }
+        if (!usuarioDAO.esPacienteDe(profesional.getIdUsuario(), paciente.getIdUsuario())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Este paciente no está asignado a tu cuenta.");
             return;
         }
         cargar(request, paciente);
@@ -53,6 +58,10 @@ public class ConsultasProfesionalServlet extends HttpServlet {
         Usuario paciente = buscarPaciente(request);
         if (paciente == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "El paciente no existe.");
+            return;
+        }
+        if (!usuarioDAO.esPacienteDe(profesional.getIdUsuario(), paciente.getIdUsuario())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Este paciente no está asignado a tu cuenta.");
             return;
         }
 

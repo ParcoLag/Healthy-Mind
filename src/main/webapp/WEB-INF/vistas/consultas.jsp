@@ -13,7 +13,7 @@
     .burbuja { max-width: 78%; padding: .65rem .9rem; border-radius: 1.1rem; line-height: 1.4; word-wrap: break-word; }
     .burbuja small { display: block; opacity: .75; font-size: .72rem; margin-top: .25rem; }
     .burbuja.propia { align-self: flex-end; background: #1f6f5c; color: #fff; border-bottom-right-radius: .3rem; }
-    .burbuja.ajena { align-self: flex-start; background: #e6f0fb; color: #1d3f63; border-bottom-left-radius: .3rem; }
+    .burbuja.ajena { align-self: flex-start; background: #e3f1ea; color: #174f42; border-bottom-left-radius: .3rem; }
     .burbuja .quien { font-weight: 800; font-size: .8rem; }
 </style>
 <h1 class="h4 fw-bold">Consultas</h1>

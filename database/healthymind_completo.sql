@@ -225,6 +225,24 @@ CREATE TABLE IF NOT EXISTS consulta_mensaje (
 );
 
 -- =====================================================
+-- 5E. ASIGNACION DE PACIENTES A PROFESIONALES
+-- =====================================================
+
+CREATE TABLE IF NOT EXISTS asignacion_paciente (
+    id_paciente INT PRIMARY KEY,
+    id_profesional INT NOT NULL,
+    fecha_asignacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    asignado_por INT NULL,
+    INDEX idx_asignacion_profesional (id_profesional),
+    CONSTRAINT fk_asignacion_paciente FOREIGN KEY (id_paciente)
+        REFERENCES usuario (id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_asignacion_profesional FOREIGN KEY (id_profesional)
+        REFERENCES usuario (id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_asignacion_admin FOREIGN KEY (asignado_por)
+        REFERENCES usuario (id_usuario) ON DELETE SET NULL
+);
+
+-- =====================================================
 -- 5D. EVALUACIONES (PHQ-9, GAD-7 y ROSENBERG)
 -- =====================================================
 
@@ -392,6 +410,8 @@ INSERT INTO pqr (tipo, descripcion, id_usuario) VALUES
 
 INSERT INTO notificacion (mensaje, id_usuario) VALUES
     ('Bienvenido a HealthyMind', 1);
+
+INSERT INTO asignacion_paciente (id_paciente, id_profesional) VALUES (1, 2);
 
 -- =====================================================
 -- 7. VERIFICACION

@@ -41,9 +41,14 @@ public class PacienteDetalleServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        Usuario profesional = SesionUtil.usuarioActual(request);
         Usuario paciente = buscarPaciente(request);
         if (paciente == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "El paciente no existe.");
+            return;
+        }
+        if (!usuarioDAO.esPacienteDe(profesional.getIdUsuario(), paciente.getIdUsuario())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Este paciente no está asignado a tu cuenta.");
             return;
         }
         cargarDatos(request, paciente);
@@ -59,6 +64,10 @@ public class PacienteDetalleServlet extends HttpServlet {
         Usuario paciente = buscarPaciente(request);
         if (paciente == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "El paciente no existe.");
+            return;
+        }
+        if (!usuarioDAO.esPacienteDe(profesional.getIdUsuario(), paciente.getIdUsuario())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Este paciente no está asignado a tu cuenta.");
             return;
         }
 

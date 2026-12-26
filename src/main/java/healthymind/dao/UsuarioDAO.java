@@ -9,7 +9,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class UsuarioDAO {
 
@@ -152,6 +154,75 @@ public class UsuarioDAO {
             System.out.println("Error al eliminar: " + e.getMessage());
             return false;
         }
+    }
+
+    public boolean asignarPaciente(int idPaciente, int idProfesional, int idAdministrador) {
+        String sql = "INSERT INTO asignacion_paciente (id_paciente, id_profesional, asignado_por) VALUES (?, ?, ?) "
+                + "ON DUPLICATE KEY UPDATE id_profesional = VALUES(id_profesional), asignado_por = VALUES(asignado_por), "
+                + "fecha_asignacion = CURRENT_TIMESTAMP";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idPaciente);
+            ps.setInt(2, idProfesional);
+            ps.setInt(3, idAdministrador);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al asignar el paciente: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean quitarAsignacion(int idPaciente) {
+        String sql = "DELETE FROM asignacion_paciente WHERE id_paciente = ?";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idPaciente);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al quitar la asignación: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean esPacienteDe(int idProfesional, int idPaciente) {
+        String sql = "SELECT COUNT(*) FROM asignacion_paciente a JOIN usuario u ON u.id_usuario = a.id_profesional "
+                + "WHERE a.id_profesional = ? AND a.id_paciente = ? AND u.tipo_usuario = 'PROFESIONAL'";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idProfesional);
+            ps.setInt(2, idPaciente);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al verificar la asignación: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public Map<Integer, Integer> asignaciones() {
+        Map<Integer, Integer> mapa = new HashMap<>();
+        String sql = "SELECT id_paciente, id_profesional FROM asignacion_paciente";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                mapa.put(rs.getInt("id_paciente"), rs.getInt("id_profesional"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al listar las asignaciones: " + e.getMessage());
+        }
+        return mapa;
     }
 
     private Usuario buscar(String sql, String valor, boolean conClave) {

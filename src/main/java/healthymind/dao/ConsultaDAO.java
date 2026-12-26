@@ -83,19 +83,22 @@ public class ConsultaDAO {
         }
     }
 
-    public int contarNoLeidasProfesional() {
-        String sql = "SELECT COUNT(*) FROM consulta_mensaje WHERE id_autor = id_paciente AND leido = FALSE";
+    public int contarNoLeidasProfesional(int idProfesional) {
+        String sql = "SELECT COUNT(*) FROM consulta_mensaje m JOIN asignacion_paciente a ON a.id_paciente = m.id_paciente "
+                + "WHERE a.id_profesional = ? AND m.id_autor = m.id_paciente AND m.leido = FALSE";
         try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            return rs.next() ? rs.getInt(1) : 0;
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idProfesional);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
         } catch (SQLException e) {
             System.out.println("Error al contar las consultas: " + e.getMessage());
             return 0;
         }
     }
 
-    public List<ResumenConsulta> resumenConversaciones() {
+    public List<ResumenConsulta> resumenConversaciones(int idProfesional) {
         List<ResumenConsulta> lista = new ArrayList<>();
         String sql = "SELECT u.id_usuario, u.nombre, COUNT(*) AS total, "
                 + "SUM(CASE WHEN m.id_autor = m.id_paciente AND m.leido = FALSE THEN 1 ELSE 0 END) AS no_leidos, "
@@ -103,10 +106,12 @@ public class ConsultaDAO {
                 + "(SELECT mm.mensaje FROM consulta_mensaje mm WHERE mm.id_paciente = u.id_usuario "
                 + "ORDER BY mm.fecha DESC, mm.id_mensaje DESC LIMIT 1) AS ultimo "
                 + "FROM consulta_mensaje m JOIN usuario u ON u.id_usuario = m.id_paciente "
+                + "JOIN asignacion_paciente a ON a.id_paciente = m.id_paciente AND a.id_profesional = ? "
                 + "GROUP BY u.id_usuario, u.nombre ORDER BY no_leidos DESC, ultima DESC";
         try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idProfesional);
+            try (ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 ResumenConsulta r = new ResumenConsulta();
                 r.setIdPaciente(rs.getInt("id_usuario"));
@@ -116,6 +121,7 @@ public class ConsultaDAO {
                 r.setUltimaFecha(rs.getTimestamp("ultima"));
                 r.setUltimoMensaje(rs.getString("ultimo"));
                 lista.add(r);
+            }
             }
         } catch (SQLException e) {
             System.out.println("Error al listar las conversaciones: " + e.getMessage());

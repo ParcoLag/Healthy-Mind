@@ -11,7 +11,7 @@
     Foro tema = (Foro) request.getAttribute("tema");
     List<Comentario> comentarios = (List<Comentario>) request.getAttribute("comentarios");
     String err = request.getParameter("err");
-    boolean esAdmin = usuarioSesion.esAdministrador();
+    boolean esModerador = usuarioSesion.esProfesional();
     boolean esAutorTema = tema.getIdUsuario() == usuarioSesion.getIdUsuario();
     SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
@@ -21,9 +21,9 @@
     <div class="d-flex justify-content-between align-items-start">
         <h1 class="h4 fw-bold"><%= HtmlUtil.escapar(tema.getTitulo()) %>
             <% if (tema.isCerrado()) { %><span class="badge text-bg-secondary ms-1">Cerrado</span><% } %></h1>
-        <% if (esAdmin || esAutorTema) { %>
+        <% if (esModerador || esAutorTema) { %>
         <div class="d-flex gap-2">
-            <% if (esAdmin) { %>
+            <% if (esModerador) { %>
             <form action="<%= ctx %>/foro/accion" method="post" class="m-0">
                 <input type="hidden" name="idForo" value="<%= tema.getIdForo() %>">
                 <input type="hidden" name="accion" value="<%= tema.isCerrado() ? "abrir" : "cerrar" %>">
@@ -48,7 +48,7 @@
 <% if (comentarios.isEmpty()) { %><p class="text-secondary">Aún no hay comentarios.</p><% } %>
 
 <% for (Comentario c : comentarios) {
-       boolean puedeBorrar = esAdmin || c.getIdUsuario() == usuarioSesion.getIdUsuario(); %>
+       boolean puedeBorrar = esModerador || c.getIdUsuario() == usuarioSesion.getIdUsuario(); %>
     <div class="card tarjeta mb-2"><div class="card-body py-3">
         <div class="d-flex justify-content-between">
             <div>

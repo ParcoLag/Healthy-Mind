@@ -1,6 +1,7 @@
 package healthymind.servlet;
 
 import healthymind.dao.EvaluacionDAO;
+import healthymind.dao.UsuarioDAO;
 import healthymind.modelo.ResultadoEvaluacion;
 import healthymind.modelo.Usuario;
 import healthymind.servicio.EvaluacionServicio;
@@ -18,6 +19,7 @@ import java.io.IOException;
 public class EvaluacionResultadoServlet extends HttpServlet {
 
     private final EvaluacionDAO evaluacionDAO = new EvaluacionDAO();
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
     private final EvaluacionServicio evaluacionServicio = new EvaluacionServicio();
 
     @Override
@@ -38,7 +40,8 @@ public class EvaluacionResultadoServlet extends HttpServlet {
         }
 
         boolean esDelUsuario = resultado.getIdUsuario() == usuario.getIdUsuario();
-        boolean esPersonal = usuario.esProfesional() || usuario.esAdministrador();
+        boolean esPersonal = usuario.esProfesional()
+                && usuarioDAO.esPacienteDe(usuario.getIdUsuario(), resultado.getIdUsuario());
         if (!esDelUsuario && !esPersonal) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "No puedes ver este resultado.");
             return;

@@ -66,17 +66,19 @@ public class RetroalimentacionDAO {
         return lista;
     }
 
-    public List<ResumenPaciente> resumenPacientes() {
+    public List<ResumenPaciente> resumenPacientes(int idProfesional) {
         List<ResumenPaciente> lista = new ArrayList<>();
         String sql = "SELECT u.id_usuario, u.nombre, u.correo, u.categoria_edad, "
                 + "COUNT(s.id_sesion) AS total, MAX(s.fecha) AS ultima "
-                + "FROM usuario u LEFT JOIN sesion_juego s ON s.id_usuario = u.id_usuario "
+                + "FROM usuario u JOIN asignacion_paciente a ON a.id_paciente = u.id_usuario AND a.id_profesional = ? "
+                + "LEFT JOIN sesion_juego s ON s.id_usuario = u.id_usuario "
                 + "WHERE u.tipo_usuario = 'PACIENTE' "
                 + "GROUP BY u.id_usuario, u.nombre, u.correo, u.categoria_edad "
                 + "ORDER BY ultima DESC, u.nombre";
         try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idProfesional);
+            try (ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 ResumenPaciente r = new ResumenPaciente();
                 r.setIdUsuario(rs.getInt("id_usuario"));
@@ -86,6 +88,7 @@ public class RetroalimentacionDAO {
                 r.setTotalSesiones(rs.getInt("total"));
                 r.setUltimaSesion(rs.getTimestamp("ultima"));
                 lista.add(r);
+            }
             }
         } catch (SQLException e) {
             System.out.println("Error al resumir pacientes: " + e.getMessage());

@@ -45,6 +45,14 @@ public class AdminUsuariosServlet extends HttpServlet {
         request.setAttribute("usuarios", filtrados);
         request.setAttribute("busqueda", request.getParameter("q") == null ? "" : request.getParameter("q").trim());
         request.setAttribute("rolFiltro", rol);
+        List<Usuario> profesionales = new ArrayList<>();
+        for (Usuario u : usuarioDAO.listar()) {
+            if (u.esProfesional()) {
+                profesionales.add(u);
+            }
+        }
+        request.setAttribute("profesionales", profesionales);
+        request.setAttribute("asignaciones", usuarioDAO.asignaciones());
         request.setAttribute("roles", ROLES);
         request.getRequestDispatcher("/WEB-INF/vistas/admin-usuarios.jsp").forward(request, response);
     }
@@ -94,6 +102,30 @@ public class AdminUsuariosServlet extends HttpServlet {
                         + ". Vuelve a iniciar sesión para ver los cambios.");
             }
             response.sendRedirect(base + "?ok=rol");
+
+        } else if ("asignar".equals(accion)) {
+            int idProfesional;
+            try {
+                idProfesional = Integer.parseInt(request.getParameter("idProfesional"));
+            } catch (NumberFormatException e) {
+                idProfesional = 0;
+            }
+            if (!objetivo.getTipoUsuario().equals(Usuario.TIPO_PACIENTE)) {
+                response.sendRedirect(base + "?err=asignar");
+                return;
+            }
+            if (idProfesional == 0) {
+                usuarioDAO.quitarAsignacion(id);
+                response.sendRedirect(base + "?ok=asignacion");
+                return;
+            }
+            Usuario profesional = usuarioDAO.buscarPorId(idProfesional);
+            if (profesional == null || !profesional.esProfesional() || !usuarioDAO.asignarPaciente(id, idProfesional, actual.getIdUsuario())) {
+                response.sendRedirect(base + "?err=asignar");
+                return;
+            }
+            notificacionDAO.crear(id, "Se te asignó a " + profesional.getNombre() + " como profesional de acompañamiento.");
+            response.sendRedirect(base + "?ok=asignacion");
 
         } else if ("eliminar".equals(accion)) {
             if (esUltimoAdmin) {

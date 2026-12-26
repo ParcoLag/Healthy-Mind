@@ -2,6 +2,8 @@ package healthymind.servlet;
 
 import healthymind.dao.RetroalimentacionDAO;
 import healthymind.modelo.ResumenPaciente;
+import healthymind.modelo.Usuario;
+import healthymind.util.SesionUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -22,11 +24,12 @@ public class PacientesServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        Usuario profesional = SesionUtil.usuarioActual(request);
         String escrita = request.getParameter("q") == null ? "" : request.getParameter("q").trim();
         String busqueda = escrita.toLowerCase();
 
         List<ResumenPaciente> filtrados = new ArrayList<>();
-        for (ResumenPaciente p : retroalimentacionDAO.resumenPacientes()) {
+        for (ResumenPaciente p : retroalimentacionDAO.resumenPacientes(profesional.getIdUsuario())) {
             if (busqueda.isEmpty() || p.getNombre().toLowerCase().contains(busqueda)
                     || p.getCorreo().toLowerCase().contains(busqueda)) {
                 filtrados.add(p);

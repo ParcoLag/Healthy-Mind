@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8080/api/usuarios/7
+description: ""
+url: http://localhost:8080/api/usuarios/7
+method: PUT
+body:
+  type: json
+  content: '{ "nombre": "Admin Healthy", "edad": 40, "nacionalidad": "Colombiana", "telefono": "3205550000", "tipoUsuario": "PACIENTE" }'
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 5000

@@ -7,7 +7,7 @@
              background: #eef8f2; cursor: pointer; transition: transform .15s; }
     .carta:hover { transform: scale(1.03); }
     .carta.abierta { background: #fff; border-color: #1f6f5c; }
-    .carta.acertada { background: #d6e8f8; border-color: #3c8dd9; cursor: default; }
+    .carta.acertada { background: #cdebdd; border-color: #278068; cursor: default; }
 </style>
 
 <h1 class="h4 fw-bold">Memoria de parejas</h1>

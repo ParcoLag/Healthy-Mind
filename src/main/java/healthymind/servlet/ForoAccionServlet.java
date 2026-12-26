@@ -36,7 +36,7 @@ public class ForoAccionServlet extends HttpServlet {
             return;
         }
         String volver = base + "/foro/ver?id=" + tema.getIdForo();
-        boolean esAdmin = usuario.esAdministrador();
+        boolean esModerador = usuario.esProfesional();
 
         switch (accion) {
             case "comentar":
@@ -45,8 +45,8 @@ public class ForoAccionServlet extends HttpServlet {
 
             case "cerrar":
             case "abrir":
-                if (!esAdmin) {
-                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo el administrador modera temas.");
+                if (!esModerador) {
+                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo los profesionales moderan temas.");
                     return;
                 }
                 foroDAO.cambiarEstado(tema.getIdForo(), "cerrar".equals(accion) ? Foro.CERRADO : Foro.ABIERTO);
@@ -54,7 +54,7 @@ public class ForoAccionServlet extends HttpServlet {
                 return;
 
             case "eliminarTema":
-                if (!esAdmin && tema.getIdUsuario() != usuario.getIdUsuario()) {
+                if (!esModerador && tema.getIdUsuario() != usuario.getIdUsuario()) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "No puedes eliminar este tema.");
                     return;
                 }
@@ -68,7 +68,7 @@ public class ForoAccionServlet extends HttpServlet {
                     response.sendError(HttpServletResponse.SC_NOT_FOUND, "El comentario no existe.");
                     return;
                 }
-                if (!esAdmin && comentario.getIdUsuario() != usuario.getIdUsuario()) {
+                if (!esModerador && comentario.getIdUsuario() != usuario.getIdUsuario()) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "No puedes eliminar este comentario.");
                     return;
                 }

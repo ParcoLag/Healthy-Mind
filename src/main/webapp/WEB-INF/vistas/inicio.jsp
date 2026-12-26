@@ -11,15 +11,14 @@
 <section class="card tarjeta bienvenida mb-4">
     <img class="ilustracion" src="<%= ctx %>/img/ilustraciones/bienvenida.png" alt="" onerror="this.remove()">
     <div class="card-body p-4 p-md-5">
-        <div class="etiqueta">BIENVENIDO A HEALTHYMIND</div>
+        <div class="etiqueta">BIENVENIDA</div>
         <h1 class="display-6 fw-bold">Hola, <%= HtmlUtil.escapar(primerNombre) %></h1>
-        <p class="mb-0">Encuentra actividades para cuidar tu bienestar y avanzar a tu propio ritmo.
+        <p class="mb-0">Aquí puedes elegir actividades para cuidarte a tu ritmo y ver cómo avanzas.
             Tu categoría: <strong><%= HtmlUtil.escapar(categoria) %></strong>.</p>
     </div>
 </section>
 
 <h2 class="h5 fw-bold">Tu progreso</h2>
-<p class="text-secondary">Un pequeño paso también cuenta.</p>
 <div class="row g-3 mb-4">
     <div class="col-md-4"><div class="card tarjeta"><div class="card-body d-flex align-items-center gap-3">
         <span class="icono-circulo"><i class="bi bi-check2-circle"></i></span>

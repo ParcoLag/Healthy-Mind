@@ -5,10 +5,10 @@
   --verde-400: #5bb89a;
   --verde-100: #cdebdd;
   --verde-50: #eef8f2;
-  --azul-700: #24609f;
-  --azul-500: #3c8dd9;
-  --azul-100: #d6e8f8;
-  --azul-50: #eef5fc;
+  --azul-700: #174f42;
+  --azul-500: #3b9a7e;
+  --azul-100: #cdebdd;
+  --azul-50: #eef8f2;
   --tinta: #1e2b28;
   --tinta-suave: #5c6f69;
   --fondo: #f2f9f5;
@@ -18,10 +18,10 @@
   --bs-link-color: #1f6f5c;
   --bs-link-hover-color: #174f42;
   --bs-body-color: #1e2b28;
-  --bs-info: #3c8dd9;
-  --bs-info-rgb: 60, 141, 217;
-  --bs-success: #2e9475;
-  --bs-success-rgb: 46, 148, 117;
+  --bs-info: #278068;
+  --bs-info-rgb: 39, 128, 104;
+  --bs-success: #278068;
+  --bs-success-rgb: 39, 128, 104;
 }
 body { background: var(--fondo); color: var(--tinta); font-family: "Nunito", "Segoe UI", system-ui, sans-serif; }
 h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
@@ -33,11 +33,11 @@ h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
   --bs-btn-disabled-bg: #1f6f5c; --bs-btn-disabled-border-color: #1f6f5c; }
 .btn-outline-primary { --bs-btn-color: #1f6f5c; --bs-btn-border-color: #1f6f5c; --bs-btn-hover-bg: #1f6f5c;
   --bs-btn-hover-border-color: #1f6f5c; --bs-btn-active-bg: #1f6f5c; --bs-btn-active-border-color: #1f6f5c; }
-.btn-info, .btn-azul { --bs-btn-color: #fff; --bs-btn-bg: #3c8dd9; --bs-btn-border-color: #3c8dd9;
-  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #24609f; --bs-btn-hover-border-color: #24609f;
-  --bs-btn-active-color: #fff; --bs-btn-active-bg: #24609f; --bs-btn-active-border-color: #24609f; }
-.btn-outline-azul { --bs-btn-color: #24609f; --bs-btn-border-color: #3c8dd9; --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #3c8dd9; --bs-btn-hover-border-color: #3c8dd9; }
+.btn-info, .btn-azul { --bs-btn-color: #fff; --bs-btn-bg: #278068; --bs-btn-border-color: #278068;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #1f6f5c; --bs-btn-hover-border-color: #1f6f5c;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #1f6f5c; --bs-btn-active-border-color: #1f6f5c; }
+.btn-outline-azul { --bs-btn-color: #1f6f5c; --bs-btn-border-color: #278068; --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #278068; --bs-btn-hover-border-color: #278068; }
 .btn-outline-secondary { --bs-btn-color: #5c6f69; --bs-btn-border-color: #c3d6cd; --bs-btn-hover-bg: #e3f1ea;
   --bs-btn-hover-color: #1e2b28; --bs-btn-hover-border-color: #c3d6cd; }
 .btn-light { --bs-btn-bg: #fff; --bs-btn-border-color: #dcebe3; }
@@ -49,8 +49,8 @@ h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
 .alert-success { background: var(--verde-100); color: var(--verde-900); }
 .badge { border-radius: 999px; font-weight: 700; }
 .text-bg-primary { background-color: #1f6f5c !important; }
-.text-bg-info { background-color: #3c8dd9 !important; color: #fff !important; }
-.text-bg-success { background-color: #2e9475 !important; }
+.text-bg-info { background-color: #278068 !important; color: #fff !important; }
+.text-bg-success { background-color: #278068 !important; }
 .table { --bs-table-bg: transparent; }
 .table > thead { color: var(--tinta-suave); }
 
@@ -60,7 +60,7 @@ h1, h2, h3, h4, h5, .fw-bold { font-weight: 800 !important; }
   background: var(--verde-700); color: #fff; border-radius: 18px; font-size: 1.7rem; }
 
 .tarjeta { background: #fff; border: 0; border-radius: 1.25rem; box-shadow: 0 2px 10px rgba(31, 111, 92, .08); }
-.tarjeta-azul { background: var(--azul-50); box-shadow: 0 2px 10px rgba(60, 141, 217, .1); }
+.tarjeta-azul { background: var(--azul-50); box-shadow: 0 2px 10px rgba(39, 128, 104, .1); }
 .etiqueta { color: var(--verde-700); font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
 .etiqueta-azul { color: var(--azul-700); }
 

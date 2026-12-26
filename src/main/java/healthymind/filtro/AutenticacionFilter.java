@@ -43,7 +43,7 @@ public class AutenticacionFilter implements Filter {
             return;
         }
 
-        if (requiereProfesional(ruta) && !usuario.esProfesional() && !usuario.esAdministrador()) {
+        if (requiereProfesional(ruta) && !usuario.esProfesional()) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN,
                     "Acceso permitido solo para profesionales.");
             return;

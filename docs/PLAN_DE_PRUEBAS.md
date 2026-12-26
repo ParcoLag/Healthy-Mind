@@ -2,7 +2,7 @@
 
 ## 1. Objetivo y alcance
 
-Comprobar que el software cumple las historias de usuario HU-01 a HU-11 y que la seguridad por roles funciona. Las pruebas son manuales, de caja negra, sobre la aplicación en ejecución.
+Comprobar que el software cumple las historias de usuario HU-01 a HU-14 y que la seguridad por roles funciona. Las pruebas son manuales, de caja negra, sobre la aplicación en ejecución.
 
 ## 2. Entorno
 
@@ -16,7 +16,7 @@ Comprobar que el software cumple las historias de usuario HU-01 a HU-11 y que la
 
 Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo esperado. **Por ejecutar** si todavía no se ha registrado (hoy no queda ninguno).
 
-Estado actual: 64 casos y 64 aprobados. El CP-60 se ejecutó el 26/12/2026 con Postman (403 al cambiar el rol siendo paciente y 409 al quitar el rol al único administrador).
+Estado actual: 76 casos, 75 aprobados y 1 por ejecutar (CP-75). El CP-60 se ejecutó el 26/12/2026 con Postman (403 al cambiar el rol siendo paciente y 409 al quitar el rol al único administrador). El 26/12/2026 se separaron los roles y se agregó la asignación de pacientes a profesionales: seis casos cambiaron de rol (CP-28, CP-29, CP-30, CP-37, CP-38 y CP-42) y se agregaron doce nuevos (CP-65 a CP-76). El aprendiz ejecutó 17 de ellos el 26/12/2026 en el navegador, con el resultado esperado. Falta CP-75.
 
 ### 3.1 Registro e inicio de sesión (HU-01, HU-02, HU-08)
 
@@ -64,9 +64,9 @@ Estado actual: 64 casos y 64 aprobados. El CP-60 se ejecutó el 26/12/2026 con P
 | CP-25 | HU-07 | Crear un tema y comentarlo | Aparece en la lista y en el tema | Aprobado |
 | CP-26 | HU-07 | Crear un tema con título vacío o de 2 letras | Muestra el error de validación | Aprobado |
 | CP-27 | HU-07 | Eliminar el propio comentario | Desaparece | Aprobado |
-| CP-28 | HU-10 | Administrador cierra un tema | Nadie puede comentar | Aprobado |
-| CP-29 | HU-10 | Administrador reabre el tema | Vuelve a admitir comentarios | Aprobado |
-| CP-30 | HU-10 | Administrador elimina un comentario y un tema ajenos | Se eliminan | Aprobado |
+| CP-28 | HU-10 | Profesional cierra un tema | Nadie puede comentar | Aprobado |
+| CP-29 | HU-10 | Profesional reabre el tema | Vuelve a admitir comentarios | Aprobado |
+| CP-30 | HU-10 | Profesional elimina un comentario y un tema ajenos | Se eliminan | Aprobado |
 | CP-31 | HU-10 | Un paciente intenta cerrar un tema ajeno por URL | 403 | Aprobado |
 
 ### 3.5 Administración de usuarios (HU-09)
@@ -83,8 +83,8 @@ Estado actual: 64 casos y 64 aprobados. El CP-60 se ejecutó el 26/12/2026 con P
 
 | ID | HU | Pasos | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-37 | HU-11 | Profesional abre Pacientes y busca | Lista con sesiones y última fecha; el buscador filtra | Aprobado |
-| CP-38 | HU-11 | Abrir Ver resultados de un paciente | Estadísticas, evolución por juego e historial | Aprobado |
+| CP-37 | HU-11 | Profesional con pacientes asignados abre Pacientes y busca | Lista solo sus pacientes con sesiones y última fecha; el buscador filtra | Aprobado |
+| CP-38 | HU-11 | Abrir Ver resultados de un paciente asignado | Estadísticas, evolución por juego e historial | Aprobado |
 | CP-39 | HU-11 | Enviar retroalimentación general y ligada a una sesión | Se guarda y aparece en la lista | Aprobado |
 | CP-40 | HU-11 | Enviar un mensaje de 2 letras | Rechaza por longitud | Aprobado |
 | CP-41 | HU-11 | El paciente revisa notificaciones y Mi progreso | Ve la notificación y la retroalimentación | Aprobado |
@@ -122,11 +122,30 @@ Estado actual: 64 casos y 64 aprobados. El CP-60 se ejecutó el 26/12/2026 con P
 | CP-63 | POST `/api/foros` con título de 2 letras, y con datos válidos | 400 y 201 | Aprobado |
 | CP-64 | POST `/api/foros/{id}/comentarios` en un tema cerrado | 409 | Aprobado |
 
+### 3.9 Separación de roles y asignación (26/12/2026)
+
+Requieren la cuenta de un segundo profesional sin pacientes (por ejemplo, promover una cuenta de prueba en Usuarios) y haber ejecutado `database/fase10_asignacion_pacientes.sql`.
+
+| ID | HU | Pasos | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CP-65 | HU-09 | Iniciar sesión como administrador y mirar el menú | No aparecen Consultas ni Pacientes; sí aparece Usuarios | Aprobado |
+| CP-66 | HU-09 | Administrador abre `/profesional/pacientes`, `/profesional/consultas` y `/consultas` | 403 en las tres | Aprobado |
+| CP-67 | HU-12 | Administrador asigna un paciente a un profesional en Usuarios | Queda seleccionado y el paciente recibe una notificación | Aprobado |
+| CP-68 | HU-12 | Administrador elige Sin asignar para ese paciente | Queda sin asignar y el profesional deja de verlo | Aprobado |
+| CP-69 | HU-11 | Profesional abre Pacientes | Ve solo los pacientes asignados a su cuenta | Aprobado |
+| CP-70 | HU-11 | Profesional abre `/profesional/paciente?id=` de un paciente asignado a otro | 403 "Este paciente no está asignado a tu cuenta." | Aprobado |
+| CP-71 | HU-13 | Profesional abre y responde una consulta de un paciente asignado a otro | 403 al abrir y 403 al enviar | Aprobado |
+| CP-72 | HU-13 | Un paciente asignado escribe una consulta; mirar el contador de dos profesionales | Solo el profesional asignado ve el contador | Aprobado |
+| CP-73 | HU-14 | Profesional abre el resultado de una evaluación de un paciente que no es suyo | 403 | Aprobado |
+| CP-74 | HU-14 | Administrador abre el resultado de una evaluación de un paciente | 403 | Aprobado |
+| CP-75 | HU-10 | Administrador envía por URL la acción de cerrar un tema | 403 "Solo los profesionales moderan temas." | Por ejecutar |
+| CP-76 | RF-14 | Revisar Inicio y las pantallas principales | Sin texto repetido de "un pequeño paso" y sin azules en la interfaz | Aprobado |
+
 ## 4. Criterios de aceptación
 
 - Todos los casos críticos (inicio de sesión, permisos por rol, juegos, foro, administración) aprobados.
 - Ningún error de servidor (500) durante el recorrido completo.
-- Los 64 casos quedaron aprobados; el CP-60 se ejecutó el 26/12/2026.
+- Los 75 casos ejecutados quedaron aprobados; el CP-60 y los casos de separación de roles se ejecutaron el 26/12/2026. El CP-75 se ejecuta antes de la sustentación.
 - Consultas y Evaluaciones se probaron manualmente y todavía no tienen casos formales numerados en este plan.
 
 ## 5. Registro de defectos encontrados durante el desarrollo

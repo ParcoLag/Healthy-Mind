@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.util.List, healthymind.modelo.Usuario" %>
+<%@ page import="java.util.List, java.util.Map, healthymind.modelo.Usuario" %>
 <% String tituloPagina = "Administrar usuarios"; %>
 <%@ include file="cabecera.jsp" %>
 <%
@@ -7,12 +7,16 @@
     List<String> roles = (List<String>) request.getAttribute("roles");
     String busqueda = (String) request.getAttribute("busqueda");
     String rolFiltro = (String) request.getAttribute("rolFiltro");
+    List<Usuario> profesionales = (List<Usuario>) request.getAttribute("profesionales");
+    Map<Integer, Integer> asignaciones = (Map<Integer, Integer>) request.getAttribute("asignaciones");
     String ok = request.getParameter("ok");
     String err = request.getParameter("err");
 %>
 <h1 class="h4 fw-bold mb-3">Administrar usuarios</h1>
 
 <% if ("rol".equals(ok)) { %><div class="alert alert-success">El rol se actualizó.</div><% } %>
+<% if ("asignacion".equals(ok)) { %><div class="alert alert-success">La asignación se actualizó.</div><% } %>
+<% if ("asignar".equals(err)) { %><div class="alert alert-danger">No se pudo asignar. Solo los pacientes pueden tener un profesional asignado.</div><% } %>
 <% if ("eliminado".equals(ok)) { %><div class="alert alert-success">El usuario se eliminó.</div><% } %>
 <% if ("propio".equals(err)) { %><div class="alert alert-warning">No puedes modificar ni eliminar tu propia cuenta desde aquí.</div><% } %>
 <% if ("ultimo".equals(err)) { %><div class="alert alert-warning">Debe quedar al menos un administrador.</div><% } %>
@@ -37,7 +41,7 @@
 <div class="card tarjeta"><div class="table-responsive">
 <table class="table align-middle mb-0">
     <thead>
-        <tr><th>Nombre</th><th>Correo</th><th>Edad</th><th>Categoría</th><th>Rol</th><th class="text-end">Acciones</th></tr>
+        <tr><th>Nombre</th><th>Correo</th><th>Edad</th><th>Categoría</th><th>Rol</th><th>Profesional asignado</th><th class="text-end">Acciones</th></tr>
     </thead>
     <tbody>
     <% for (Usuario u : usuarios) {
@@ -63,6 +67,22 @@
                 </form>
                 <% } %>
             </td>
+            <td>
+                <% if (Usuario.TIPO_PACIENTE.equals(u.getTipoUsuario())) {
+                       Integer asignado = asignaciones.get(u.getIdUsuario()); %>
+                <form action="<%= ctx %>/admin/usuarios" method="post" class="d-flex gap-1 m-0">
+                    <input type="hidden" name="accion" value="asignar">
+                    <input type="hidden" name="id" value="<%= u.getIdUsuario() %>">
+                    <select class="form-select form-select-sm" name="idProfesional" style="min-width: 170px;">
+                        <option value="0" <%= asignado == null ? "selected" : "" %>>Sin asignar</option>
+                        <% for (Usuario p : profesionales) { %>
+                        <option value="<%= p.getIdUsuario() %>" <%= asignado != null && asignado == p.getIdUsuario() ? "selected" : "" %>><%= HtmlUtil.escapar(p.getNombre()) %></option>
+                        <% } %>
+                    </select>
+                    <button class="btn btn-sm btn-outline-primary" type="submit">Asignar</button>
+                </form>
+                <% } else { %><span class="text-secondary">—</span><% } %>
+            </td>
             <td class="text-end">
                 <% if (!esYo) { %>
                 <form action="<%= ctx %>/admin/usuarios" method="post" class="m-0"
@@ -76,7 +96,7 @@
         </tr>
     <% } %>
     <% if (usuarios.isEmpty()) { %>
-        <tr><td colspan="6" class="text-center text-secondary py-4">No hay usuarios con ese filtro.</td></tr>
+        <tr><td colspan="7" class="text-center text-secondary py-4">No hay usuarios con ese filtro.</td></tr>
     <% } %>
     </tbody>
 </table></div></div>
