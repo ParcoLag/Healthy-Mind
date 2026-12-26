@@ -14,9 +14,9 @@ Comprobar que el software cumple las historias de usuario HU-01 a HU-11 y que la
 
 ## 3. Casos de prueba
 
-Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo esperado. **Por ejecutar** si todavía no se ha registrado.
+Columna Resultado: **Aprobado** si el aprendiz ejecutó el caso y obtuvo lo esperado. **Por ejecutar** si todavía no se ha registrado (hoy no queda ninguno).
 
-Estado actual: 64 casos, 63 aprobados y 1 por ejecutar (CP-60). El CP-60 degrada al único administrador: se ejecuta solo cuando haya al menos dos cuentas de administrador, para no dejar el sistema sin uno.
+Estado actual: 64 casos y 64 aprobados. El CP-60 se ejecutó el 26/12/2026 con Postman (403 al cambiar el rol siendo paciente y 409 al quitar el rol al único administrador).
 
 ### 3.1 Registro e inicio de sesión (HU-01, HU-02, HU-08)
 
@@ -116,7 +116,7 @@ Estado actual: 64 casos, 63 aprobados y 1 por ejecutar (CP-60). El CP-60 degrada
 | CP-57 | GET `/api/usuarios` con un paciente con sesión | 403 | Aprobado |
 | CP-58 | GET `/api/usuarios/{id}` de otra persona siendo paciente, y de uno inexistente siendo administrador | 403 y 404 | Aprobado |
 | CP-59 | PUT `/api/usuarios/{id}` propio con datos válidos, y luego con edad 500 | 200 y 400 | Aprobado |
-| CP-60 | PUT enviando `tipoUsuario` siendo paciente, y degradando al único administrador | 403 y 409 | Por ejecutar |
+| CP-60 | PUT enviando `tipoUsuario` siendo paciente, y degradando al único administrador | 403 y 409 | Aprobado |
 | CP-61 | DELETE `/api/usuarios/{id}` de un usuario de prueba, y luego el mismo id otra vez | 200 y 404 | Aprobado |
 | CP-62 | GET `/api/actividades`, POST `comenzar` dos veces y POST `completar` | 200; 201 y 409; 200 | Aprobado |
 | CP-63 | POST `/api/foros` con título de 2 letras, y con datos válidos | 400 y 201 | Aprobado |
@@ -126,7 +126,7 @@ Estado actual: 64 casos, 63 aprobados y 1 por ejecutar (CP-60). El CP-60 degrada
 
 - Todos los casos críticos (inicio de sesión, permisos por rol, juegos, foro, administración) aprobados.
 - Ningún error de servidor (500) durante el recorrido completo.
-- Queda por ejecutar el CP-60, por la razón explicada en la sección 3.
+- Los 64 casos quedaron aprobados; el CP-60 se ejecutó el 26/12/2026.
 - Consultas y Evaluaciones se probaron manualmente y todavía no tienen casos formales numerados en este plan.
 
 ## 5. Registro de defectos encontrados durante el desarrollo
